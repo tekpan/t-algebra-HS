@@ -1,4 +1,4 @@
-# Builds the HTML book and the PDF from the .Rmd sources and uploads docs/ as a run artifact.
+# Builds the HTML book and the PDF from the revision branch and commits the rebuilt docs/ back to it.
 name: Build book
 
 on:
@@ -6,11 +6,16 @@ on:
     branches: [preview]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: revision-2026-11
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r@v2
         with:
@@ -27,8 +32,10 @@ jobs:
         run: Rscript -e 'bookdown::render_book("index.Rmd", "bookdown::gitbook")'
       - name: Build the PDF
         run: Rscript -e 'options(tinytex.verbose = TRUE); bookdown::render_book("index.Rmd", "bookdown::pdf_book")'
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: docs
-          path: docs
+      - name: Commit the rebuilt docs to the revision branch
+        run: |
+          git config user.name "tekpan"
+          git config user.email "tekpan@users.noreply.github.com"
+          git add -A docs
+          git commit -m "Rebuild the HTML book and PDF" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git push origin HEAD:revision-2026-11
