@@ -6,12 +6,13 @@ In this lecture, we use the Perron-Frobenius theory of non-negative matrices to 
 Let $K = \mathbb{R}$. For $n\in \mathbb{Z}^{> 0}$, pick a symmetric matrix $C\in \mathrm{Mat}_n(\mathbb{R})$.
 
 :::{.definition #reducible}
-The matrix $C$ is _reducible_\index{reducible} if and only if there is a bipartition $\{1, 2, \ldots, n\} = X^+ \cup X^-$ (disjoint union of nonempty sets) such that $C_{ij} = 0$ whenever $i\in X^+$, $j\in X^-$ or $i\in X^-$, $j\in X^+$, i.e.,
+Let $n\geq 2$. The matrix $C\in \mathrm{Mat}_n(\mathbb{R})$ is _reducible_\index{reducible} if and only if there is a bipartition $\{1, 2, \ldots, n\} = X^+ \cup X^-$ (disjoint union of nonempty sets) such that $C_{ij} = 0$ whenever $i\in X^+$, $j\in X^-$ or $i\in X^-$, $j\in X^+$, i.e.,
 $$ C \sim \begin{pmatrix} \ast & O \\ O & \ast \end{pmatrix}.$$
+Otherwise $C$ is _irreducible_\index{irreducible}. We do not call a $1\times 1$ matrix reducible or irreducible.
 :::
 
 :::{.definition #bipartite-mat}
-The matrix $C$ is _bipartite_\index{bipartite} if and only if there is a bipartition $\{1, 2, \ldots, n\} = X^+ \cup X^-$ (disjoint union of nonempty sets) such that $C_{ij} = 0$ for all $i,j\in X^+$, and for all $i,j\in X^-$, i.e.,
+Let $n\geq 2$. The matrix $C\in \mathrm{Mat}_n(\mathbb{R})$ is _bipartite_\index{bipartite} if and only if there is a bipartition $\{1, 2, \ldots, n\} = X^+ \cup X^-$ (disjoint union of nonempty sets) such that $C_{ij} = 0$ for all $i,j\in X^+$, and for all $i,j\in X^-$, i.e.,
 $$ C \sim \begin{pmatrix} O & \ast \\ \ast  & O \end{pmatrix}.$$
 :::
 
@@ -162,7 +163,7 @@ This is a contradiction, as $V_0 \bot V_r$.
 
 |
 $(iv)$
-$\Rightarrow$: Let $\theta_r = -\theta_0$. Then $\theta = \theta_r^2 = \theta_0^2$ is the maximal eigenvalue of $C^2$, and $v$ and $w$ are linearly independent eigenvectors for  $\theta$ for $C^2$. Hence, for $C^2$, $\mathrm{mult}(\theta) \geq 2$.
+$\Rightarrow$: Let $\theta_r = -\theta_0$. As $n\geq 2$ and $C$ is irreducible, $C\neq O$ (if $C = O$, any partition of $\{1,\ldots,n\}$ into two nonempty sets shows that $C$ is reducible). So $C$ has a nonzero eigenvalue, $\theta_0 \geq |\theta_r| > 0$ by $(iii)$, and $\theta_r \neq \theta_0$. Then $\theta = \theta_r^2 = \theta_0^2$ is the maximal eigenvalue of $C^2$, and $v$ and $w$ are linearly independent eigenvectors for  $\theta$ for $C^2$. Hence, for $C^2$, $\mathrm{mult}(\theta) \geq 2$.
 
 Thus by $(ii)$, $C^2$ must be reducible. Therefore, $C$ is bipartite by Note 3.
 

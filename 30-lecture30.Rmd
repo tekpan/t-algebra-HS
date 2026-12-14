@@ -199,12 +199,14 @@ Then the following hold.
 
 | $(iii)$ $LR^2E^*_j \in \mathrm{Span}(RLRE^*_j, R^2LE^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)$, $(0\leq j\leq D-3)$.
 
-| $(iv)$ $R^2LE^*_j \in \mathrm{Span}(RLRE^*_j, LR^2E^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)$,  $(1\leq j\leq D)$.
+| $(iv)$ $R^2LE^*_j \in \mathrm{Span}(RLRE^*_j, LR^2E^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)$,  $(2\leq j\leq D)$.
 :::
 
 :::{.proof}
 Immediate from Theorem \@ref(thm:rfl-relations), and Lemma \@ref(lem:epm-gpm).
 :::
+
+**Note.** In $(iv)$, $j = 1$ is excluded: the coefficient needed there is the numerator of $e^-_2$, which Lemma \@ref(lem:epm-gpm) does not cover and which can vanish. For the $7$-cycle with $x = 0$ ($D = 3$, $Q$-polynomial), $R^2LE^*_1$ sends $\hat{1}$ and $\hat{6}$ to $\hat{2}+\hat{5}$, while the span on the right reduces to $\mathrm{Span}(RE^*_1)$, which sends $\hat{1}\mapsto\hat{2}$ and $\hat{6}\mapsto\hat{5}$.
 
 
 :::{.hs}

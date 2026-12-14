@@ -142,7 +142,7 @@ for some $0\neq p'\in \mathbb{C}[\lambda]$ with $\deg p' \leq \min\{\Delta - r +
 | $(ii)$ For all eigenvalues $\theta_i$ of $\Gamma$, 
 $$\frac{\langle E_iw, E_iw'\rangle}{\|w\|\|w'\|} = m(\theta_i)\overline{p'(\theta_i)} = m'(\theta_i)p(\theta_i).$$
 
-| $(iii)$ For all eigenvalues $\theta_i$ of $\Gamma$,
+| $(iii)$ For all eigenvalues $\theta_i$ of $\Gamma$ with $m(\theta_i)\neq 0$ or $m'(\theta_i)\neq 0$,
 $$p(\theta_i)p'(\theta_i)$$
 is a real number in the interval $[0,1]$.
 :::
@@ -227,7 +227,9 @@ $$\frac{\langle E_iw, E_iw'\rangle}{\|w\|\|w'\|}  = \frac{\overline{\langle E_iw
  = \overline{\overline{p(\theta_i)}m'(\theta_i)} 
  = p(\theta_i)m'(\theta_i).$$
  
-$(iii)$ Since,
+$(iii)$ If $m'(\theta_i) = 0 \neq m(\theta_i)$, then $(ii)$ gives $m(\theta_i)\overline{p'(\theta_i)} = 0$, so $p'(\theta_i) = 0$ and $p(\theta_i)p'(\theta_i) = 0$. The case $m(\theta_i) = 0\neq m'(\theta_i)$ is the same with $p$ in place of $p'$. So assume $m(\theta_i)\neq 0$ and $m'(\theta_i)\neq 0$.
+
+Since,
 $$\frac{|\langle E_iw, E_iw'\rangle|^2}{\|w\|^2\|w'\|^2} = p(\theta_i)p'(\theta_i)m(\theta_i)m'(\theta_i),$$
 \begin{align}
 p(\theta_i)p'(\theta_i) & = \frac{|\langle E_iw, E_iw'\rangle|^2}{m(\theta_i)m'(\theta_i)\|w\|^2\|w'\|^2} \in \mathbb{R}\\
@@ -239,3 +241,5 @@ $$(|\langle a, b\rangle | \leq \|a\|\|b\|,)$$
 $$\frac{|\langle E_iw, E_iw'\rangle|^2}{\|E_iw\|^2\|E_iw'\|^2} \leq 1.$$
 Hence, we have the assertion.
 :::
+
+**Note.** The condition on $m$ and $m'$ in $(iii)$ is needed. On the cube $H(3,2)$, take $x = 000$, $y = 100$, $w = \hat{010}-\hat{001}$, $w' = \hat{110}-\hat{101}$ and $W = W' = \mathrm{Span}(w, w')$. Then $W$ is a thin irreducible $T(x)$-module and a thin irreducible $T(y)$-module, with $r = r' = d = d' = 1$, $Aw = w'$ and $Aw' = w$. The polynomials in $(i)$ are $p = p' = \lambda$, and at $\theta = 3$ both measures vanish while $p(3)p'(3) = 9$.

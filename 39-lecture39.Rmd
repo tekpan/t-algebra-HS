@@ -142,6 +142,8 @@ Fact: With the above assumption,
 $$E^*_1TE^*_1 = \mathrm{Span}(\tilde{J}, E^*_1, \tilde{A}, A^+, A^-)$$ 
 (may not be independent).
 
+This does not follow from the dimension count alone, since the five matrices could be dependent. It is proved in Lemma \@ref(lem:five-span), whose proof uses only Lemma \@ref(lem:endpoint-at-most-one), not Lemma \@ref(lem:tyx-equals-txy).
+
 :::{.lemma #tyx-equals-txy}
 If $\partial(x,y) = 1$, then 
 $$T(y)\hat{x} = T(x)\hat{y}.$$
@@ -157,7 +159,18 @@ T(x)\hat{y} & = T(x)E^*_1\hat{y}\\
 & = M\mathrm{Span}(\delta_{01}, \delta_{10}, \delta_{11}, \delta^+_{11}, \delta^-_{11}).
 \end{align}
 
-But the identity of these conditions does not change if we interchange $x$ and $y$.
+We show that each vector in this span lies in $T(y)\hat{x}$. Write $A^{\pm}(y)$ for the
+matrices of Lemma \@ref(lem:aplus-aminus) with base vertex $y$. Then
+$$\delta_{01} = \hat{x},\quad \delta_{10} = E^*_0(y)A\hat{x},\quad
+\delta_{11} = E^*_1(y)A\hat{x},\quad \delta_{12} = E^*_2(y)A\hat{x},$$
+and, by the proof of Lemma \@ref(lem:aplus-aminus) at base vertex $y$, by
+$\Psi(x,y) = \Psi(y,x)$ (Lemma \@ref(lem:map-e11star-to-e22star) $(iv)$) and by
+Lemma \@ref(lem:delta-minus11) $(ii)$,
+$$\delta^+_{11}(x,y) = \delta^+_{11}(y,x) = A^+(y)\hat{x},\qquad
+\delta^-_{11}(x,y) = \delta^-_{11}(y,x) = A^-(y)\hat{x}.$$
+All of these lie in $T(y)\hat{x}$, and $T(y)\hat{x}$ is an $M$-module, so
+$T(x)\hat{y}\subseteq T(y)\hat{x}$. The hypotheses are symmetric in $x$ and $y$, so the same
+argument with $x$ and $y$ interchanged gives $T(y)\hat{x}\subseteq T(x)\hat{y}$.
 
 Hence,
 $$T(y)\hat{x} = T(x)\hat{y}.$$

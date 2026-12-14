@@ -66,6 +66,11 @@ $$0 = g^-_3E^*_{34}A^2E^*_{12}AE^*_{11}v.$$
 So, $g^-_3 = 0$ by Claim 1. But by Lemma \@ref(lem:epm-gpm),
 $$g^-_3 = \frac{\theta^*_1-\theta^*_0}{\theta^*_1-\theta^*_3} \neq 0,$$
 a contradiction.
+
+| $(ii)$ Let $z\in X$ with $\partial(x,z) = \partial(y,z) = 1$. Then $0\neq\hat{z}\in E^*_{11}V$,
+so $E^*_{22}AE^*_{11}\hat{z}\neq 0$ by $(i)$. But
+$$E^*_{22}AE^*_{11}\hat{z} = \sum_{w\in X,\ \partial(x,w)=\partial(y,w)=2,\ \partial(w,z)=1}\hat{w},$$
+so this sum is not empty, which gives the required $w$.
 :::
 
 Let $\Gamma$, $x, y$ be as in Lemma \@ref(lem:e11star-to-e22star). 
