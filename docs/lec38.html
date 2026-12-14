@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 38 An Injection from E11* to E22* | Lecture Note on Terwilliger Algebra</title>
   <meta name="description" content="This is a lecture note using the bookdown package. The output format for this example is bookdown::gitbook." />
-  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 38 An Injection from E11* to E22* | Lecture Note on Terwilliger Algebra" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="P. Terwilliger, edited by H. Suzuki" />
 
 
-<meta name="date" content="2026-12-10" />
+<meta name="date" content="2026-12-14" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,7 +32,7 @@
   
 <link rel="prev" href="lec37.html"/>
 <link rel="next" href="lec39.html"/>
-<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
@@ -229,6 +229,10 @@ Applying this to <span class="math inline">\(v\)</span>, we find by <a href="lec
 So, <span class="math inline">\(g^-_3 = 0\)</span> by Claim 1. But by Lemma <a href="lec30.html#lem:epm-gpm">30.1</a>,
 <span class="math display">\[g^-_3 = \frac{\theta^*_1-\theta^*_0}{\theta^*_1-\theta^*_3} \neq 0,\]</span>
 a contradiction.</p>
+<div class="line-block"><span class="math inline">\((ii)\)</span> Let <span class="math inline">\(z\in X\)</span> with <span class="math inline">\(\partial(x,z) = \partial(y,z) = 1\)</span>. Then <span class="math inline">\(0\neq\hat{z}\in E^*_{11}V\)</span>,</div>
+<p>so <span class="math inline">\(E^*_{22}AE^*_{11}\hat{z}\neq 0\)</span> by <span class="math inline">\((i)\)</span>. But
+<span class="math display">\[E^*_{22}AE^*_{11}\hat{z} = \sum_{w\in X,\ \partial(x,w)=\partial(y,w)=2,\ \partial(w,z)=1}\hat{w},\]</span>
+so this sum is not empty, which gives the required <span class="math inline">\(w\)</span>.</p>
 </div>
 <p>Let <span class="math inline">\(\Gamma\)</span>, <span class="math inline">\(x, y\)</span> be as in Lemma <a href="lec38.html#lem:e11star-to-e22star">38.1</a>.
 We saw in Lemma <a href="lec37.html#lem:generalized-adjacecy-matrix">37.2</a>,
@@ -325,42 +329,42 @@ Thus,
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-  "sharing": {
-    "github": false,
-    "facebook": true,
-    "twitter": true,
-    "linkedin": false,
-    "weibo": false,
-    "instapaper": false,
-    "vk": false,
-    "whatsapp": false,
-    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-  },
-  "fontsettings": {
-    "theme": "white",
-    "family": "sans",
-    "size": 2
-  },
-  "edit": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/38-lecture38.Rmd",
-    "text": "Edit"
-  },
-  "history": {
-    "link": null,
-    "text": null
-  },
-  "view": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/master/38-lecture38.Rmd",
-    "text": null
-  },
-  "download": ["t-algebra.pdf"],
-  "search": {
-    "engine": "fuse",
-    "options": null
-  },
-  "toc": {
-    "collapse": "subsection"
-  }
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/38-lecture38.Rmd",
+"text": "Edit"
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/master/38-lecture38.Rmd",
+"text": null
+},
+"download": ["t-algebra.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
 });
 });
 </script>

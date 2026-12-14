@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 39 \(A^+\) and \(A^-\) | Lecture Note on Terwilliger Algebra</title>
   <meta name="description" content="This is a lecture note using the bookdown package. The output format for this example is bookdown::gitbook." />
-  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 39 \(A^+\) and \(A^-\) | Lecture Note on Terwilliger Algebra" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="P. Terwilliger, edited by H. Suzuki" />
 
 
-<meta name="date" content="2026-12-10" />
+<meta name="date" content="2026-12-14" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,7 +32,7 @@
   
 <link rel="prev" href="lec38.html"/>
 <link rel="next" href="lec40.html"/>
-<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
@@ -238,7 +238,7 @@ Hence, <span class="math inline">\(\Psi(x,y) = \Psi(x,z)\)</span>.</p>
 <p>Case: <span class="math inline">\(\partial(y,z) = 1\)</span>.</p>
 <p>By Lemma <a href="lec38.html#lem:e11star-to-e22star">38.1</a> <span class="math inline">\((ii)\)</span>, there exists <span class="math inline">\(w\in X\)</span> such that
 <span class="math display">\[\partial(x,w) = 1, \; \partial(w,y)=2, \; \partial(w,z)=2.\]</span></p>
-<p><img src="t-algebra_files/figure-html/unnamed-chunk-10-1.png" alt="" width="144" style="display: block; margin: auto;" />
+<p><img src="t-algebra_files/figure-html/unnamed-chunk-10-1.png" width="144" style="display: block; margin: auto;" />
 Now,
 <span class="math display">\[\Psi(x,y) = \Psi(x,w) = \Psi(x,z)\]</span>
 from the first case.</p>
@@ -273,6 +273,7 @@ and <span class="math inline">\(\dim E^*_1TE^*_1 \leq 5\)</span>.</p>
 <p>Fact: With the above assumption,
 <span class="math display">\[E^*_1TE^*_1 = \mathrm{Span}(\tilde{J}, E^*_1, \tilde{A}, A^+, A^-)\]</span>
 (may not be independent).</p>
+<p>This does not follow from the dimension count alone, since the five matrices could be dependent. It is proved in Lemma <a href="lec40.html#lem:five-span">40.2</a>, whose proof uses only Lemma <a href="lec40.html#lem:endpoint-at-most-one">40.1</a>, not Lemma <a href="lec39.html#lem:tyx-equals-txy">39.4</a>.</p>
 <div class="lemma">
 <p><span id="lem:tyx-equals-txy" class="lemma"><strong>Lemma 39.4  </strong></span>If <span class="math inline">\(\partial(x,y) = 1\)</span>, then
 <span class="math display">\[T(y)\hat{x} = T(x)\hat{y}.\]</span></p>
@@ -286,7 +287,18 @@ T(x)\hat{y} &amp; = T(x)E^*_1\hat{y}\\
 &amp; = M\hat{x} + M\mathrm{Span}(\delta_{12}+\delta_{11}+\delta_{10}, \delta_{10}, \delta_{11}, \delta^+_{11}, \delta^-_{11})\\
 &amp; = M\mathrm{Span}(\delta_{01}, \delta_{10}, \delta_{11}, \delta^+_{11}, \delta^-_{11}).
 \end{align}\]</span></p>
-<p>But the identity of these conditions does not change if we interchange <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
+<p>We show that each vector in this span lies in <span class="math inline">\(T(y)\hat{x}\)</span>. Write <span class="math inline">\(A^{\pm}(y)\)</span> for the
+matrices of Lemma <a href="lec39.html#lem:aplus-aminus">39.3</a> with base vertex <span class="math inline">\(y\)</span>. Then
+<span class="math display">\[\delta_{01} = \hat{x},\quad \delta_{10} = E^*_0(y)A\hat{x},\quad
+\delta_{11} = E^*_1(y)A\hat{x},\quad \delta_{12} = E^*_2(y)A\hat{x},\]</span>
+and, by the proof of Lemma <a href="lec39.html#lem:aplus-aminus">39.3</a> at base vertex <span class="math inline">\(y\)</span>, by
+<span class="math inline">\(\Psi(x,y) = \Psi(y,x)\)</span> (Lemma <a href="lec38.html#lem:map-e11star-to-e22star">38.2</a> <span class="math inline">\((iv)\)</span>) and by
+Lemma <a href="lec39.html#lem:delta-minus11">39.1</a> <span class="math inline">\((ii)\)</span>,
+<span class="math display">\[\delta^+_{11}(x,y) = \delta^+_{11}(y,x) = A^+(y)\hat{x},\qquad
+\delta^-_{11}(x,y) = \delta^-_{11}(y,x) = A^-(y)\hat{x}.\]</span>
+All of these lie in <span class="math inline">\(T(y)\hat{x}\)</span>, and <span class="math inline">\(T(y)\hat{x}\)</span> is an <span class="math inline">\(M\)</span>-module, so
+<span class="math inline">\(T(x)\hat{y}\subseteq T(y)\hat{x}\)</span>. The hypotheses are symmetric in <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, so the same
+argument with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> interchanged gives <span class="math inline">\(T(y)\hat{x}\subseteq T(x)\hat{y}\)</span>.</p>
 <p>Hence,
 <span class="math display">\[T(y)\hat{x} = T(x)\hat{y}.\]</span>
 This proves the lemma.</p>
@@ -313,42 +325,42 @@ This proves the lemma.</p>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-  "sharing": {
-    "github": false,
-    "facebook": true,
-    "twitter": true,
-    "linkedin": false,
-    "weibo": false,
-    "instapaper": false,
-    "vk": false,
-    "whatsapp": false,
-    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-  },
-  "fontsettings": {
-    "theme": "white",
-    "family": "sans",
-    "size": 2
-  },
-  "edit": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/39-lecture39.Rmd",
-    "text": "Edit"
-  },
-  "history": {
-    "link": null,
-    "text": null
-  },
-  "view": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/master/39-lecture39.Rmd",
-    "text": null
-  },
-  "download": ["t-algebra.pdf"],
-  "search": {
-    "engine": "fuse",
-    "options": null
-  },
-  "toc": {
-    "collapse": "subsection"
-  }
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/39-lecture39.Rmd",
+"text": "Edit"
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/master/39-lecture39.Rmd",
+"text": null
+},
+"download": ["t-algebra.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
 });
 });
 </script>

@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 35 \(\dim E\)1*\(TE\)1* \(\leq 5\) | Lecture Note on Terwilliger Algebra</title>
   <meta name="description" content="This is a lecture note using the bookdown package. The output format for this example is bookdown::gitbook." />
-  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 35 \(\dim E\)1*\(TE\)1* \(\leq 5\) | Lecture Note on Terwilliger Algebra" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="P. Terwilliger, edited by H. Suzuki" />
 
 
-<meta name="date" content="2026-12-10" />
+<meta name="date" content="2026-12-14" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,7 +32,7 @@
   
 <link rel="prev" href="lec34.html"/>
 <link rel="next" href="lec36.html"/>
-<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
@@ -264,9 +264,31 @@ Note that <span class="math inline">\(E^*_1A_2E^*_1 = \tilde{J}- \tilde{A} - E^*
 &amp; = p^2_{i-1,i+1}(\bar{v}^\top (\tilde{J}-\tilde{A}-E^*_1)v)\\
 &amp; = -(a_0(W)+1)p^2_{i-1,i+1}\|v\|^2.
 \end{align}\]</span></p>
-<p>Claim 5. <span class="math inline">\(\deg p^{++} = \deg p^{--} = 2\)</span>. (only need for some <span class="math inline">\(i\)</span>)</p>
+<p>Claim 5. Take <span class="math inline">\(i = 2\)</span> and assume <span class="math inline">\((E^*_1V)_{new}\neq 0\)</span>. Then
+<span class="math display">\[\Phi_2(\lambda) := p^{++}(\lambda)\,p^{--}(\lambda) - b_2^2(\lambda+1)^2\]</span>
+is not the zero polynomial. (Here <span class="math inline">\(p^{++}, p^{--}\)</span> are the polynomials of Claim 3 for <span class="math inline">\(i=2\)</span>.)</p>
 <p><em>Proof of Claim 5.</em>
-We need to calculate <span class="math inline">\(p^{++}\)</span>, <span class="math inline">\(p^{--}\)</span>.</p>
+First, counting common neighbours as in Claim 4 gives
+<span class="math display">\[E^*_1AE^*_2AE^*_1 = (k-c_2)E^*_1 + (a_1-c_2)\tilde{A} + (c_2-1)\tilde{J} - \tilde{A}^2 .\]</span>
+Indeed, for <span class="math inline">\(y,z\in\Gamma(x)\)</span> the <span class="math inline">\((y,z)\)</span>-entry of the left side is the number of
+<span class="math inline">\(w\in\Gamma_2(x)\)</span> adjacent to both <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span>. If <span class="math inline">\(y=z\)</span> this is <span class="math inline">\(b_1 = k-a_1-1\)</span>.
+If <span class="math inline">\(\partial(y,z)=1\)</span> it is <span class="math inline">\(a_1 - 1 - (\tilde{A}^2)_{yz}\)</span>, since among the <span class="math inline">\(a_1\)</span> common
+neighbours of <span class="math inline">\(y,z\)</span> one is <span class="math inline">\(x\)</span> and <span class="math inline">\((\tilde{A}^2)_{yz}\)</span> lie in <span class="math inline">\(\Gamma(x)\)</span>.
+If <span class="math inline">\(\partial(y,z)=2\)</span> it is <span class="math inline">\(c_2 - 1 - (\tilde{A}^2)_{yz}\)</span> for the same reason.
+These agree with the right side, using <span class="math inline">\((\tilde{A}^2)_{yy} = a_1\)</span>.</p>
+<p>Since <span class="math inline">\(v^+_2 = E^*_2AE^*_1v\)</span>, <span class="math inline">\(\tilde{J}v = 0\)</span> and <span class="math inline">\(\tilde{A}v = \lambda v\)</span>, we get
+<span class="math display">\[p^{++}(\lambda) = -\lambda^2 + (a_1-c_2)\lambda + (k-c_2),\]</span>
+which has degree exactly <span class="math inline">\(2\)</span> and leading coefficient <span class="math inline">\(-1\)</span>.
+By Claim 4 with <span class="math inline">\(i=2\)</span>, <span class="math inline">\(p^2_{1,3} = b_2\)</span>, so <span class="math inline">\(p^{+-}(\lambda) = -b_2(\lambda+1)\)</span>.</p>
+<p>Write <span class="math inline">\(p^{--}(\lambda) = \beta_0 + \beta_1\lambda + \beta_2\lambda^2\)</span> (Claim 3, via Claim 2).
+Suppose <span class="math inline">\(\Phi_2 = 0\)</span>. The coefficient of <span class="math inline">\(\lambda^4\)</span> is <span class="math inline">\(-\beta_2\)</span>, so <span class="math inline">\(\beta_2 = 0\)</span>; then the
+coefficient of <span class="math inline">\(\lambda^3\)</span> is <span class="math inline">\(-\beta_1\)</span>, so <span class="math inline">\(\beta_1 = 0\)</span>; then the coefficient of <span class="math inline">\(\lambda^2\)</span>
+is <span class="math inline">\(-\beta_0 - b_2^2\)</span>, so <span class="math inline">\(p^{--} = -b_2^2\)</span> is constant.
+Now take any <span class="math inline">\(0\neq v\in(E^*_1V)_{new}\)</span> with <span class="math inline">\(\tilde{A}v = \lambda v\)</span>. Claim 3 (whose proof
+uses only <span class="math inline">\(\tilde{J}v=0\)</span> and <span class="math inline">\(\tilde{A}v=\lambda v\)</span>) gives
+<span class="math display">\[0 \le \|E^*_2A_3E^*_1v\|^2 = \|v\|^2p^{--}(\lambda) = -b_2^2\|v\|^2 &lt; 0,\]</span>
+since <span class="math inline">\(b_2\neq 0\)</span> (<span class="math inline">\(D\ge 3\)</span>). This contradiction proves Claim 5.
+(This argument follows Gavrilyuk and Koolen, arXiv:1403.4027, Section 4.)</p>
 <div class="hs">
 <p><strong>HS MEMO</strong></p>
 <p>Pick vertices <span class="math inline">\(y,z\in X\)</span> such that <span class="math inline">\(\partial(x,y) = \partial(x,z) =1\)</span>. Then
@@ -284,7 +306,7 @@ which is equal to <span class="math inline">\(p^{1}_{i+1,i}\)</span> if <span cl
 \end{align}\]</span>
 where <span class="math inline">\(\lambda = a_0(W)\)</span>.</p>
 <p><span class="math inline">\(W\)</span> is thin if and only if <span class="math inline">\(\Phi_i(\lambda) = 0\)</span> for all <span class="math inline">\(i\in \{2, \ldots, D-1\}\)</span>.</p>
-<p>Each <span class="math inline">\(\Phi_i\)</span> has degree at most <span class="math inline">\(4\)</span> in <span class="math inline">\(\lambda\)</span>, so <span class="math inline">\(\Phi_i(\lambda) = 0\)</span> has at most <span class="math inline">\(4\)</span> solutions, provided <span class="math inline">\(\Phi_i\)</span> is not identically zero for some <span class="math inline">\(i\)</span>. Since <span class="math inline">\(\lambda\)</span> determines the isomorphism class of <span class="math inline">\(W\)</span> by Lemma <a href="lec34.html#lem:tv-thin">34.3</a> (iii), there are at most <span class="math inline">\(4\)</span> different thin irreducible modules <span class="math inline">\(W\)</span> of endpoint <span class="math inline">\(1\)</span> up to isomorphism.</p>
+<p>By Claim 5, <span class="math inline">\(\Phi_2\)</span> is a nonzero polynomial of degree at most <span class="math inline">\(4\)</span>, and <span class="math inline">\(\Phi_2(a_0(W)) = 0\)</span> for every thin irreducible <span class="math inline">\(T\)</span>-module <span class="math inline">\(W\)</span> with endpoint <span class="math inline">\(1\)</span>. So <span class="math inline">\(a_0(W)\)</span> takes at most <span class="math inline">\(4\)</span> values. Since <span class="math inline">\(a_0(W)\)</span> determines the isomorphism class of <span class="math inline">\(W\)</span> by Lemma <a href="lec34.html#lem:tv-thin">34.3</a> (iii), there are at most <span class="math inline">\(4\)</span> thin irreducible <span class="math inline">\(T\)</span>-modules of endpoint <span class="math inline">\(1\)</span> up to isomorphism.</p>
 </div>
 <p><strong>Note.</strong>
 In fact <span class="math inline">\(\Phi_i(\lambda)\)</span> is independent of <span class="math inline">\(i\)</span> up to scalar multiple for <span class="math inline">\(i\in \{2,\ldots, D-1\}\)</span>.</p>
@@ -312,42 +334,42 @@ In fact <span class="math inline">\(\Phi_i(\lambda)\)</span> is independent of <
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-  "sharing": {
-    "github": false,
-    "facebook": true,
-    "twitter": true,
-    "linkedin": false,
-    "weibo": false,
-    "instapaper": false,
-    "vk": false,
-    "whatsapp": false,
-    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-  },
-  "fontsettings": {
-    "theme": "white",
-    "family": "sans",
-    "size": 2
-  },
-  "edit": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/35-lecture35.Rmd",
-    "text": "Edit"
-  },
-  "history": {
-    "link": null,
-    "text": null
-  },
-  "view": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/master/35-lecture35.Rmd",
-    "text": null
-  },
-  "download": ["t-algebra.pdf"],
-  "search": {
-    "engine": "fuse",
-    "options": null
-  },
-  "toc": {
-    "collapse": "subsection"
-  }
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/35-lecture35.Rmd",
+"text": "Edit"
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/master/35-lecture35.Rmd",
+"text": null
+},
+"download": ["t-algebra.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
 });
 });
 </script>

@@ -1,11 +1,10 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
+%
 \documentclass[
 ]{book}
-\usepackage{xcolor}
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -36,8 +35,8 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{xcolor}
 \usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -49,24 +48,21 @@
 \makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\newsavebox\pandoc@box
-\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
-  \sbox\pandoc@box{#1}%
-  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
-  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
-  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
-  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
-  \else\usebox{\pandoc@box}%
-  \fi%
-}
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 % Set default figure placement to htbp
+\makeatletter
 \def\fps@figure{htbp}
 \makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\usepackage[]{natbib}
-\bibliographystyle{apalike}
+\setcounter{secnumdepth}{5}
 \usepackage{booktabs}
 \usepackage{tcolorbox}
 \usepackage{amsfonts}
@@ -138,7 +134,12 @@ coltext=black}
 %
 
 %\makeatother
-\usepackage{bookmark}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage[]{natbib}
+\bibliographystyle{apalike}
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
@@ -149,7 +150,7 @@ coltext=black}
 
 \title{Lecture Note on Terwilliger Algebra}
 \author{P. Terwilliger, edited by H. Suzuki}
-\date{2026-12-10}
+\date{2026-12-14}
 
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}[chapter]
@@ -175,7 +176,8 @@ coltext=black}
 \setcounter{tocdepth}{1}
 \tableofcontents
 }
-\chapter*{About}\label{about}
+\hypertarget{about}{%
+\chapter*{About}\label{about}}
 \addcontentsline{toc}{chapter}{About}
 
 \begin{itemize}
@@ -200,11 +202,12 @@ coltext=black}
   \item
     For \texttt{bookdown} see \citep{xie2015}, \citep{xie2017}, \citep{xie2018}.
   \item
-    See \hyperref[memo]{technical memo}
+    See \protect\hyperlink{memo}{technical memo}
   \end{itemize}
 \end{itemize}
 
-\section*{Foreword}\label{foreword}
+\hypertarget{foreword}{%
+\section*{Foreword}\label{foreword}}
 \addcontentsline{toc}{section}{Foreword}
 
 \textbf{April 4, 1995.}
@@ -223,7 +226,8 @@ Hiroshi Suzuki
 
 \href{mailto:hsuzuki@icu.a.jp}{\nolinkurl{hsuzuki@icu.a.jp}}
 
-\section*{Preface by P. Terwilliger}\label{preface-by-p.-terwilliger}
+\hypertarget{preface-by-p.-terwilliger}{%
+\section*{Preface by P. Terwilliger}\label{preface-by-p.-terwilliger}}
 \addcontentsline{toc}{section}{Preface by P. Terwilliger}
 
 This book attempts to prepare the way for an eventual classification of the graphs that are both thin and \(Q\)-polynomial. These graphs are distance-regular or bi-distance-regular, and since the distance-regular case is somewhat easier to handle, the focus will be on that case. (It is assumed the bi-distance-regular case is not too different). In the core of this book, we take a vertex \(x\) in a distance-regular graph, and study the irreducible modules for the subconstituent algebra \(T(x)\) that have endpoint at most \(2\). (The modules with endpoint at most \(3\) seem too complicated to consider, and do not seem to play much of a role anyway). The thin condition and the \(Q\)-polynomial property each affect the structure of these modules, so these assumptions are first considered separately, and then jointly.
@@ -479,7 +483,8 @@ This book attempts to prepare the way for an eventual classification of the grap
 
 \hfill\break
 
-\chapter{Subconstituent Algebra of a Graph}\label{lec1}
+\hypertarget{lec1}{%
+\chapter{Subconstituent Algebra of a Graph}\label{lec1}}
 
 \textbf{Wednesday, January 20, 1993}
 
@@ -682,7 +687,7 @@ What does the structure of the \(T(x)\)-module tell us about \(\Gamma\)?
 
 Study those \(\Gamma\) whose modules take a `simple' form. The \(\Gamma\)'s involved are highly regular.
 
-\protect\phantomsection\label{first-memo}
+\leavevmode\vadjust pre{\hypertarget{first-memo}{}}%
 \textbf{HS MEMO}
 
 \begin{enumerate}
@@ -701,7 +706,8 @@ Study those \(\Gamma\) whose modules take a `simple' form. The \(\Gamma\)'s invo
   \end{align*}
 \end{enumerate}
 
-\chapter{Perron-Frobenius Theorem}\label{lec2}
+\hypertarget{lec2}{%
+\chapter{Perron-Frobenius Theorem}\label{lec2}}
 
 \textbf{Friday, January 22, 1993}
 
@@ -710,12 +716,13 @@ In this lecture, we use the Perron-Frobenius theory of non-negative matrices to 
 Let \(K = \mathbb{R}\). For \(n\in \mathbb{Z}^{> 0}\), pick a symmetric matrix \(C\in \mathrm{Mat}_n(\mathbb{R})\).
 
 \begin{definition}
-\protect\hypertarget{def:reducible}{}\label{def:reducible}The matrix \(C\) is \emph{reducible}\index{reducible} if and only if there is a bipartition \(\{1, 2, \ldots, n\} = X^+ \cup X^-\) (disjoint union of nonempty sets) such that \(C_{ij} = 0\) whenever \(i\in X^+\), \(j\in X^-\) or \(i\in X^-\), \(j\in X^+\), i.e.,
+\protect\hypertarget{def:reducible}{}\label{def:reducible}Let \(n\geq 2\). The matrix \(C\in \mathrm{Mat}_n(\mathbb{R})\) is \emph{reducible}\index{reducible} if and only if there is a bipartition \(\{1, 2, \ldots, n\} = X^+ \cup X^-\) (disjoint union of nonempty sets) such that \(C_{ij} = 0\) whenever \(i\in X^+\), \(j\in X^-\) or \(i\in X^-\), \(j\in X^+\), i.e.,
 \[ C \sim \begin{pmatrix} \ast & O \\ O & \ast \end{pmatrix}.\]
+Otherwise \(C\) is \emph{irreducible}\index{irreducible}. We do not call a \(1\times 1\) matrix reducible or irreducible.
 \end{definition}
 
 \begin{definition}
-\protect\hypertarget{def:bipartite-mat}{}\label{def:bipartite-mat}The matrix \(C\) is \emph{bipartite}\index{bipartite} if and only if there is a bipartition \(\{1, 2, \ldots, n\} = X^+ \cup X^-\) (disjoint union of nonempty sets) such that \(C_{ij} = 0\) for all \(i,j\in X^+\), and for all \(i,j\in X^-\), i.e.,
+\protect\hypertarget{def:bipartite-mat}{}\label{def:bipartite-mat}Let \(n\geq 2\). The matrix \(C\in \mathrm{Mat}_n(\mathbb{R})\) is \emph{bipartite}\index{bipartite} if and only if there is a bipartition \(\{1, 2, \ldots, n\} = X^+ \cup X^-\) (disjoint union of nonempty sets) such that \(C_{ij} = 0\) for all \(i,j\in X^+\), and for all \(i,j\in X^-\), i.e.,
 \[ C \sim \begin{pmatrix} O & \ast \\ \ast  & O \end{pmatrix}.\]
 \end{definition}
 
@@ -875,7 +882,7 @@ Therefore, \(\beta_i > 0\) for all \(i\) or \(\beta_i < 0\) for all \(i\). We ha
 This is a contradiction, as \(V_0 \bot V_r\).
 
 \((iv)\)
-\(\Rightarrow\): Let \(\theta_r = -\theta_0\). Then \(\theta = \theta_r^2 = \theta_0^2\) is the maximal eigenvalue of \(C^2\), and \(v\) and \(w\) are linearly independent eigenvectors for \(\theta\) for \(C^2\). Hence, for \(C^2\), \(\mathrm{mult}(\theta) \geq 2\).
+\(\Rightarrow\): Let \(\theta_r = -\theta_0\). As \(n\geq 2\) and \(C\) is irreducible, \(C\neq O\) (if \(C = O\), any partition of \(\{1,\ldots,n\}\) into two nonempty sets shows that \(C\) is reducible). So \(C\) has a nonzero eigenvalue, \(\theta_0 \geq |\theta_r| > 0\) by \((iii)\), and \(\theta_r \neq \theta_0\). Then \(\theta = \theta_r^2 = \theta_0^2\) is the maximal eigenvalue of \(C^2\), and \(v\) and \(w\) are linearly independent eigenvectors for \(\theta\) for \(C^2\). Hence, for \(C^2\), \(\mathrm{mult}(\theta) \geq 2\).
 
 Thus by \((ii)\), \(C^2\) must be reducible. Therefore, \(C\) is bipartite by Note 3.
 
@@ -912,7 +919,8 @@ and let \(V_i\) be the eigenspace of \(\theta_i\). Then the following hold.
 This is a direct consequence of Theorem \ref{thm:pf} and Note 3.
 \end{proof}
 
-\chapter{Cayley Graphs}\label{lec3}
+\hypertarget{lec3}{%
+\chapter{Cayley Graphs}\label{lec3}}
 
 \textbf{Monday, January 25, 1993}
 
@@ -1110,7 +1118,8 @@ is an isomorphism of groups.
 
 \textbf{Note.} The correspondence above is clearly a group homomorphism.
 
-\chapter{Examples}\label{lec4}
+\hypertarget{lec4}{%
+\chapter{Examples}\label{lec4}}
 
 \textbf{Wednesday, January 27, 1993}
 
@@ -1283,7 +1292,8 @@ Thus, \(T\widetilde{W} \subseteq \widetilde{W}\), contradicting \(W\) being irre
 
 \end{proof}
 
-\chapter{\texorpdfstring{\(T\)-Modules of \(H(D,2)\), I}{T-Modules of H(D,2), I}}\label{lec5}
+\hypertarget{lec5}{%
+\chapter{\texorpdfstring{\(T\)-Modules of \(H(D,2)\), I}{T-Modules of H(D,2), I}}\label{lec5}}
 
 \textbf{Friday, January 29, 1993}
 
@@ -1536,7 +1546,8 @@ R = \begin{pmatrix} 0 & 0 & 0 & \cdots & 0 & 0\\
 This completes the proof of \((i)\) and \((ii)\).
 \end{proof}
 
-\chapter{\texorpdfstring{\(T\)-Modules of \(H(D,2)\), II}{T-Modules of H(D,2), II}}\label{lec6}
+\hypertarget{lec6}{%
+\chapter{\texorpdfstring{\(T\)-Modules of \(H(D,2)\), II}{T-Modules of H(D,2), II}}\label{lec6}}
 
 \textbf{Monday, February 1, 1993}
 
@@ -1803,7 +1814,8 @@ Observe \(H(D,2)\) is \(Q\)-polynomial with respect to the natural ordering of t
 
 Get a situation like \(H(D,2)\), where \(T\) is generated by \(A\), \(A^*\). Except \(\mathrm{sl}_2(\mathbb{C})\) is replaced by a quantum Lie algebra.
 
-\chapter{\texorpdfstring{The Johnson Graph \(J(D,N)\)}{The Johnson Graph J(D,N)}}\label{lec7}
+\hypertarget{lec7}{%
+\chapter{\texorpdfstring{The Johnson Graph \(J(D,N)\)}{The Johnson Graph J(D,N)}}\label{lec7}}
 
 \textbf{Wednesday, February 3, 1993}
 
@@ -1992,7 +2004,8 @@ By Claim 1 and Claim 2, we have (TH).
 
 Claim 1 shows the following: \emph{If \(W\) is an irreducible \(T\)-module, then \(E^*_iW\) is either \(0\) or an irreducible \(E^*_iTE^*_i\)-module.}
 
-\chapter{Thin Graphs}\label{lec8}
+\hypertarget{lec8}{%
+\chapter{Thin Graphs}\label{lec8}}
 
 \textbf{Friday, February 5, 1993}
 
@@ -2171,7 +2184,8 @@ M & = \text{Bose-Mesner algebra over $K/\mathbb{C}$ generated by the adjacency m
 Fix \(x\in X\), let
 \(D \equiv D(x)\) be the \(x\)-diameter, and \(k = k(x)\) be the valency of \(x\).
 
-\chapter{\texorpdfstring{Thin \(T\)-Module, I}{Thin T-Module, I}}\label{lec9}
+\hypertarget{lec9}{%
+\chapter{\texorpdfstring{Thin \(T\)-Module, I}{Thin T-Module, I}}\label{lec9}}
 
 \textbf{Monday, February 8, 1993}
 
@@ -2349,7 +2363,8 @@ m(\theta) = \begin{cases}\frac{\|E_iw\|^2}{\|w\|^2} & \text{where } 0\neq w \in 
 \end{cases}\]
 \end{definition}
 
-\chapter{\texorpdfstring{Thin \(T\)-Module, II}{Thin T-Module, II}}\label{lec10}
+\hypertarget{lec10}{%
+\chapter{\texorpdfstring{Thin \(T\)-Module, II}{Thin T-Module, II}}\label{lec10}}
 
 \textbf{Wednesday, February 10, 1993}
 
@@ -2568,7 +2583,8 @@ x_1 & a_1  & \cdots & 0 & 0 \\
 \]
 with multiplicity \(\dim \mathrm{Ker}(\theta I - L) = 1\).
 
-\chapter{\texorpdfstring{Examples of \(T\)-Module}{Examples of T-Module}}\label{lec11}
+\hypertarget{lec11}{%
+\chapter{\texorpdfstring{Examples of \(T\)-Module}{Examples of T-Module}}\label{lec11}}
 
 \textbf{Friday, February 12, 1993}
 
@@ -2701,7 +2717,8 @@ b_0 &= 2, & b_1 &= 1, & b_2 &= 0.
 
 \end{example}
 
-\chapter{Distance-Regular}\label{lec12}
+\hypertarget{lec12}{%
+\chapter{Distance-Regular}\label{lec12}}
 
 \textbf{Monday, February 15, 1993}
 
@@ -2841,7 +2858,7 @@ for some \(0\neq p'\in \mathbb{C}[\lambda]\) with \(\deg p' \leq \min\{\Delta - 
 
 \[\frac{\langle E_iw, E_iw'\rangle}{\|w\|\|w'\|} = m(\theta_i)\overline{p'(\theta_i)} = m'(\theta_i)p(\theta_i).\]
 
-\((iii)\) For all eigenvalues \(\theta_i\) of \(\Gamma\),
+\((iii)\) For all eigenvalues \(\theta_i\) of \(\Gamma\) with \(m(\theta_i)\neq 0\) or \(m'(\theta_i)\neq 0\),
 
 \[p(\theta_i)p'(\theta_i)\]
 is a real number in the interval \([0,1]\).
@@ -2916,7 +2933,9 @@ Moreover, as \(m(\theta_i)\), \(m'(\theta_i)\in \mathbb{R}\),
  = \overline{\overline{p(\theta_i)}m'(\theta_i)} 
  = p(\theta_i)m'(\theta_i).\]
 
-\((iii)\) Since,
+\((iii)\) If \(m'(\theta_i) = 0 \neq m(\theta_i)\), then \((ii)\) gives \(m(\theta_i)\overline{p'(\theta_i)} = 0\), so \(p'(\theta_i) = 0\) and \(p(\theta_i)p'(\theta_i) = 0\). The case \(m(\theta_i) = 0\neq m'(\theta_i)\) is the same with \(p\) in place of \(p'\). So assume \(m(\theta_i)\neq 0\) and \(m'(\theta_i)\neq 0\).
+
+Since,
 \[\frac{|\langle E_iw, E_iw'\rangle|^2}{\|w\|^2\|w'\|^2} = p(\theta_i)p'(\theta_i)m(\theta_i)m'(\theta_i),\]
 \begin{align}
 p(\theta_i)p'(\theta_i) & = \frac{|\langle E_iw, E_iw'\rangle|^2}{m(\theta_i)m'(\theta_i)\|w\|^2\|w'\|^2} \in \mathbb{R}\\
@@ -2929,7 +2948,10 @@ By the Cauchy-Schwarz inequality,
 Hence, we have the assertion.
 \end{proof}
 
-\chapter{Modules of a DRG}\label{lec13}
+\textbf{Note.} The condition on \(m\) and \(m'\) in \((iii)\) is needed. On the cube \(H(3,2)\), take \(x = 000\), \(y = 100\), \(w = \hat{010}-\hat{001}\), \(w' = \hat{110}-\hat{101}\) and \(W = W' = \mathrm{Span}(w, w')\). Then \(W\) is a thin irreducible \(T(x)\)-module and a thin irreducible \(T(y)\)-module, with \(r = r' = d = d' = 1\), \(Aw = w'\) and \(Aw' = w\). The polynomials in \((i)\) are \(p = p' = \lambda\), and at \(\theta = 3\) both measures vanish while \(p(3)p'(3) = 9\).
+
+\hypertarget{lec13}{%
+\chapter{Modules of a DRG}\label{lec13}}
 
 \textbf{Wednesday, February 17, 1993}
 
@@ -3150,7 +3172,8 @@ So \(A\) is nonsingular, and \(\Gamma\) is regular.
 
 \end{proof}
 
-\chapter{Parameters of Thin Modules, I}\label{lec14}
+\hypertarget{lec14}{%
+\chapter{Parameters of Thin Modules, I}\label{lec14}}
 
 \textbf{Friday, February 19, 1993}
 
@@ -3271,7 +3294,8 @@ r = 1 & \quad d = D-1,\\
 r = 1 & \quad d = D-2.
 \end{align}
 
-\chapter{Parameters of Thin Modules, II}\label{lec15}
+\hypertarget{lec15}{%
+\chapter{Parameters of Thin Modules, II}\label{lec15}}
 
 \textbf{Monday, February 22, 1993}
 
@@ -3479,7 +3503,8 @@ So \(k+1 \geq |X|\) or \(k = |X|-1\). Thus,
 \textbf{Note.}
 Lemma \ref{lem:sedond-and-largest-ev} does not require the distance-regular assumption.
 
-\chapter{Thin Modules of a DRG}\label{lec16}
+\hypertarget{lec16}{%
+\chapter{Thin Modules of a DRG}\label{lec16}}
 
 \textbf{Wednesday, February 24, 1993}
 
@@ -3792,7 +3817,8 @@ x_i(W) & = b_ic_i \quad (1\leq i\leq D-1)\\
 Since \(\gamma_0 = a_0(W) + 1\), \(\gamma_i = 0\).
 \end{proof}
 
-\chapter{Association Schemes}\label{lec17}
+\hypertarget{lec17}{%
+\chapter{Association Schemes}\label{lec17}}
 
 \textbf{Monday, March 1, 1993}
 
@@ -3955,7 +3981,8 @@ Observe
 \[S\to T \quad (z\mapsto \hat{z}) \quad \text{is one-to-one and onto.}\]
 \end{example}
 
-\chapter{Polynomial Schemes}\label{lec18}
+\hypertarget{lec18}{%
+\chapter{Polynomial Schemes}\label{lec18}}
 
 \textbf{Wednesday, March 3, 1993}
 
@@ -4038,7 +4065,8 @@ and \(\Gamma\) is distance-regular.
 
 \end{proof}
 
-\chapter{Commutative Association Schemes}\label{lec19}
+\hypertarget{lec19}{%
+\chapter{Commutative Association Schemes}\label{lec19}}
 
 \textbf{Friday, March 5, 1993}
 
@@ -4258,7 +4286,8 @@ Then the following hold.
 
 \((ii)\) \(E_iA^*_jE_k = O\) if and only if \(q^k_{ij} = 0\) for \(0\leq i,j,k\leq D\).
 
-\chapter{Vanishing Conditions}\label{lec20}
+\hypertarget{lec20}{%
+\chapter{Vanishing Conditions}\label{lec20}}
 
 \textbf{Monday, March 15, 1993} (Monday after Spring break)
 
@@ -4461,7 +4490,8 @@ With the above notation,
 
 \end{lemma}
 
-\chapter{Norton Algebras}\label{lec21}
+\hypertarget{lec21}{%
+\chapter{Norton Algebras}\label{lec21}}
 
 \textbf{Wednesday, March 17, 1993}
 
@@ -4623,7 +4653,8 @@ Compute character table of \(G\),
 
 \(\quad\to\) \(G\).
 
-\chapter{\texorpdfstring{\(Q\)-Polynomial Schemes}{Q-Polynomial Schemes}}\label{lec22}
+\hypertarget{lec22}{%
+\chapter{\texorpdfstring{\(Q\)-Polynomial Schemes}{Q-Polynomial Schemes}}\label{lec22}}
 
 \textbf{Friday, March 19, 1993}
 
@@ -4801,7 +4832,8 @@ This is a contradiction.
 
 \end{proof}
 
-\chapter{Representation of a Scheme}\label{lec23}
+\hypertarget{lec23}{%
+\chapter{Representation of a Scheme}\label{lec23}}
 
 \textbf{Monday, March 22, 1993}
 
@@ -5066,7 +5098,8 @@ Hence, we have \((iv)\). To be continued.
 
 \end{proof}
 
-\chapter{Balanced Conditions, I}\label{lec24}
+\hypertarget{lec24}{%
+\chapter{Balanced Conditions, I}\label{lec24}}
 
 \textbf{Wednesday, March 24, 1993}
 
@@ -5256,7 +5289,8 @@ Thus we have the claim.
 & = r^h_{ij}(\langle \rho(x),\rho(w)\rangle - \langle \rho(x),\rho(y)\rangle)
 \end{align}
 
-\chapter{Balanced Conditions, II}\label{lec25}
+\hypertarget{lec25}{%
+\chapter{Balanced Conditions, II}\label{lec25}}
 
 \textbf{Monday, March 29, 1993}
 
@@ -5433,7 +5467,8 @@ It seems \(\theta^*_1 \neq \theta^*_2\) is necessary. Clarify the condition \(\t
 
 Terwilliger claims that \(\theta^*_1 = \theta^*_2\) does not occur under the assumption \((ic)\). (March 7, 1995)
 
-\chapter{Representation Diagrams}\label{lec26}
+\hypertarget{lec26}{%
+\chapter{Representation Diagrams}\label{lec26}}
 
 \textbf{Wednesday, March 31, 1993}
 
@@ -5599,7 +5634,8 @@ as desired.
 
 \end{proof}
 
-\chapter{\texorpdfstring{\(P\)- and \(Q\)-Polynomial Schemes}{P- and Q-Polynomial Schemes}}\label{lec27}
+\hypertarget{lec27}{%
+\chapter{\texorpdfstring{\(P\)- and \(Q\)-Polynomial Schemes}{P- and Q-Polynomial Schemes}}\label{lec27}}
 
 \textbf{Friday, April 2, 1993}
 
@@ -5840,7 +5876,8 @@ b_i & = \left(\begin{bmatrix}{D}\\{1}\end{bmatrix}-\begin{bmatrix}{i}\\{1}\end{b
 
 \end{example}
 
-\chapter{\texorpdfstring{The First Eigenspace of a \(Q\)-DRG}{The First Eigenspace of a Q-DRG}}\label{lec28}
+\hypertarget{lec28}{%
+\chapter{\texorpdfstring{The First Eigenspace of a \(Q\)-DRG}{The First Eigenspace of a Q-DRG}}\label{lec28}}
 
 \textbf{Monday, April 5, 1993}
 
@@ -5924,7 +5961,8 @@ Then \(\Gamma\) is determined by \(\widetilde{X}\) and \(\tilde{\partial}\).
 (There should be some canonical way to reconstruct \(\Gamma\) from \(\widetilde{X}\) and \(\tilde{\partial}\).)
 \end{conjecture}
 
-\chapter{\texorpdfstring{Tridiagonal Pair \(A, A^*\)}{Tridiagonal Pair A, A\^{}*}}\label{lec29}
+\hypertarget{lec29}{%
+\chapter{\texorpdfstring{Tridiagonal Pair \(A, A^*\)}{Tridiagonal Pair A, A\^{}*}}\label{lec29}}
 
 \textbf{Wednesday, April 7, 1993}
 
@@ -6209,7 +6247,8 @@ Interchanging the roles of \(A\) and \(A^*\), we obtain \eqref{eq:astarbracket},
 
 \end{proof}
 
-\chapter{\texorpdfstring{\(R, F, L\) Matrices}{R, F, L Matrices}}\label{lec30}
+\hypertarget{lec30}{%
+\chapter{\texorpdfstring{\(R, F, L\) Matrices}{R, F, L Matrices}}\label{lec30}}
 
 \textbf{Monday, April 12, 1993}
 
@@ -6412,13 +6451,15 @@ Then the following hold.
 
 \((iii)\) \(LR^2E^*_j \in \mathrm{Span}(RLRE^*_j, R^2LE^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)\), \((0\leq j\leq D-3)\).
 
-\((iv)\) \(R^2LE^*_j \in \mathrm{Span}(RLRE^*_j, LR^2E^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)\), \((1\leq j\leq D)\).
+\((iv)\) \(R^2LE^*_j \in \mathrm{Span}(RLRE^*_j, LR^2E^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)\), \((2\leq j\leq D)\).
 
 \end{corollary}
 
 \begin{proof}
 Immediate from Theorem \ref{thm:rfl-relations}, and Lemma \ref{lem:epm-gpm}.
 \end{proof}
+
+\textbf{Note.} In \((iv)\), \(j = 1\) is excluded: the coefficient needed there is the numerator of \(e^-_2\), which Lemma \ref{lem:epm-gpm} does not cover and which can vanish. For the \(7\)-cycle with \(x = 0\) (\(D = 3\), \(Q\)-polynomial), \(R^2LE^*_1\) sends \(\hat{1}\) and \(\hat{6}\) to \(\hat{2}+\hat{5}\), while the span on the right reduces to \(\mathrm{Span}(RE^*_1)\), which sends \(\hat{1}\mapsto\hat{2}\) and \(\hat{6}\mapsto\hat{5}\).
 
 \textbf{HS MEMO}
 
@@ -6432,7 +6473,8 @@ By Theorem \ref{thm:rfl-relations}, and Lemma \ref{lem:epm-gpm}, we have the fol
 
 \((iv)\) \(L^2RE^*_j \in \mathrm{Span}(LRLE^*_j, RL^2E^*_j, F^2LE^*_j, FLFE^*_j, LF^2E^*_j, LFE^*_j, FLE^*_j, LE^*_j)\), \((2\leq j\leq D)\).
 
-\chapter{\texorpdfstring{The ``Inverse'' of \(R\)}{The ``Inverse'' of R}}\label{lec31}
+\hypertarget{lec31}{%
+\chapter{\texorpdfstring{The ``Inverse'' of \(R\)}{The ``Inverse'' of R}}\label{lec31}}
 
 \textbf{Wednesday, April 14, 1993}
 
@@ -6603,7 +6645,8 @@ by \((ib)\).
 
 \end{proof}
 
-\chapter{\texorpdfstring{Irreducible Modules of Endpoint \(i\)}{Irreducible Modules of Endpoint i}}\label{lec32}
+\hypertarget{lec32}{%
+\chapter{\texorpdfstring{Irreducible Modules of Endpoint \(i\)}{Irreducible Modules of Endpoint i}}\label{lec32}}
 
 \textbf{Monday, April 19, 1993}
 
@@ -6869,7 +6912,8 @@ is \(R\), \(F\), \(L\) invariant.
 Therefore \(W\) is a thin \(T\)-module with endpoint \(1\) that contains \(v\).
 \end{proof}
 
-\chapter{Algebra on First Subconstituent}\label{lec33}
+\hypertarget{lec33}{%
+\chapter{Algebra on First Subconstituent}\label{lec33}}
 
 \textbf{Wednesday, April 21, 1993}
 
@@ -7154,7 +7198,8 @@ Hence, we have \((iii)\).
 
 \end{proof}
 
-\chapter{Modules of Endpoint One}\label{lec34}
+\hypertarget{lec34}{%
+\chapter{Modules of Endpoint One}\label{lec34}}
 
 \textbf{Friday, April 23, 1993}
 
@@ -7500,7 +7545,8 @@ and \eqref{eq:dependent} holds.
 
 \end{proof}
 
-\chapter{\texorpdfstring{\(\dim E\)\textsubscript{1}\textsuperscript{*}\(TE\)\textsubscript{1}\textsuperscript{*} \(\leq 5\)}{\textbackslash dim E1*TE1* \textbackslash leq 5}}\label{lec35}
+\hypertarget{lec35}{%
+\chapter{\texorpdfstring{\(\dim E\)\textsubscript{1}\textsuperscript{*}\(TE\)\textsubscript{1}\textsuperscript{*} \(\leq 5\)}{\textbackslash dim E1*TE1* \textbackslash leq 5}}\label{lec35}}
 
 \textbf{Monday, April 26, 1993}
 
@@ -7620,10 +7666,34 @@ Now,
 & = -(a_0(W)+1)p^2_{i-1,i+1}\|v\|^2.
 \end{align}
 
-Claim 5. \(\deg p^{++} = \deg p^{--} = 2\). (only need for some \(i\))
+Claim 5. Take \(i = 2\) and assume \((E^*_1V)_{new}\neq 0\). Then
+\[\Phi_2(\lambda) := p^{++}(\lambda)\,p^{--}(\lambda) - b_2^2(\lambda+1)^2\]
+is not the zero polynomial. (Here \(p^{++}, p^{--}\) are the polynomials of Claim 3 for \(i=2\).)
 
 \emph{Proof of Claim 5.}
-We need to calculate \(p^{++}\), \(p^{--}\).
+First, counting common neighbours as in Claim 4 gives
+\[E^*_1AE^*_2AE^*_1 = (k-c_2)E^*_1 + (a_1-c_2)\tilde{A} + (c_2-1)\tilde{J} - \tilde{A}^2 .\]
+Indeed, for \(y,z\in\Gamma(x)\) the \((y,z)\)-entry of the left side is the number of
+\(w\in\Gamma_2(x)\) adjacent to both \(y\) and \(z\). If \(y=z\) this is \(b_1 = k-a_1-1\).
+If \(\partial(y,z)=1\) it is \(a_1 - 1 - (\tilde{A}^2)_{yz}\), since among the \(a_1\) common
+neighbours of \(y,z\) one is \(x\) and \((\tilde{A}^2)_{yz}\) lie in \(\Gamma(x)\).
+If \(\partial(y,z)=2\) it is \(c_2 - 1 - (\tilde{A}^2)_{yz}\) for the same reason.
+These agree with the right side, using \((\tilde{A}^2)_{yy} = a_1\).
+
+Since \(v^+_2 = E^*_2AE^*_1v\), \(\tilde{J}v = 0\) and \(\tilde{A}v = \lambda v\), we get
+\[p^{++}(\lambda) = -\lambda^2 + (a_1-c_2)\lambda + (k-c_2),\]
+which has degree exactly \(2\) and leading coefficient \(-1\).
+By Claim 4 with \(i=2\), \(p^2_{1,3} = b_2\), so \(p^{+-}(\lambda) = -b_2(\lambda+1)\).
+
+Write \(p^{--}(\lambda) = \beta_0 + \beta_1\lambda + \beta_2\lambda^2\) (Claim 3, via Claim 2).
+Suppose \(\Phi_2 = 0\). The coefficient of \(\lambda^4\) is \(-\beta_2\), so \(\beta_2 = 0\); then the
+coefficient of \(\lambda^3\) is \(-\beta_1\), so \(\beta_1 = 0\); then the coefficient of \(\lambda^2\)
+is \(-\beta_0 - b_2^2\), so \(p^{--} = -b_2^2\) is constant.
+Now take any \(0\neq v\in(E^*_1V)_{new}\) with \(\tilde{A}v = \lambda v\). Claim 3 (whose proof
+uses only \(\tilde{J}v=0\) and \(\tilde{A}v=\lambda v\)) gives
+\[0 \le \|E^*_2A_3E^*_1v\|^2 = \|v\|^2p^{--}(\lambda) = -b_2^2\|v\|^2 < 0,\]
+since \(b_2\neq 0\) (\(D\ge 3\)). This contradiction proves Claim 5.
+(This argument follows Gavrilyuk and Koolen, arXiv:1403.4027, Section 4.)
 
 \textbf{HS MEMO}
 
@@ -7644,7 +7714,7 @@ where \(\lambda = a_0(W)\).
 
 \(W\) is thin if and only if \(\Phi_i(\lambda) = 0\) for all \(i\in \{2, \ldots, D-1\}\).
 
-Each \(\Phi_i\) has degree at most \(4\) in \(\lambda\), so \(\Phi_i(\lambda) = 0\) has at most \(4\) solutions, provided \(\Phi_i\) is not identically zero for some \(i\). Since \(\lambda\) determines the isomorphism class of \(W\) by Lemma \ref{lem:tv-thin} (iii), there are at most \(4\) different thin irreducible modules \(W\) of endpoint \(1\) up to isomorphism.
+By Claim 5, \(\Phi_2\) is a nonzero polynomial of degree at most \(4\), and \(\Phi_2(a_0(W)) = 0\) for every thin irreducible \(T\)-module \(W\) with endpoint \(1\). So \(a_0(W)\) takes at most \(4\) values. Since \(a_0(W)\) determines the isomorphism class of \(W\) by Lemma \ref{lem:tv-thin} (iii), there are at most \(4\) thin irreducible \(T\)-modules of endpoint \(1\) up to isomorphism.
 
 \end{proof}
 
@@ -7654,7 +7724,8 @@ In fact \(\Phi_i(\lambda)\) is independent of \(i\) up to scalar multiple for \(
 If \(\Gamma\) has classical parameters \((q,D, \alpha, \beta)\), the roots are;
 \[\beta-\alpha-1, -1, -q-1, dq\frac{q^{D-1}-1}{q-1}-1.\]
 
-\chapter{Dual Endpoint}\label{lec36}
+\hypertarget{lec36}{%
+\chapter{Dual Endpoint}\label{lec36}}
 
 \textbf{Wednesday, April 28, 1993}
 
@@ -7902,7 +7973,8 @@ Algebraically, everything is determined by the intersection numbers and \(a_0(W)
 
 Combinatorially, certain quantities must be nonnegative integers. Does this give some new bounds, or other information on \(a_0(W)\)?
 
-\chapter{Generalized Adjacency Matrix}\label{lec37}
+\hypertarget{lec37}{%
+\chapter{Generalized Adjacency Matrix}\label{lec37}}
 
 \textbf{Friday, April 30, 1993}
 
@@ -7984,24 +8056,23 @@ is invariant under \(M\), \(M^*\), and hence \(T\). We have \(W = \widetilde{W}\
 \end{proof}
 
 \begin{definition}
-\protect\hypertarget{def:generalized-adjacency-matrix}{}\label{def:generalized-adjacency-matrix}
-
-Let \(\Gamma = (X,E)\) be any regular graph (not necessarily connected).
+\protect\hypertarget{def:generalized-adjacency-matrix}{}\label{def:generalized-adjacency-matrix}Let \(\Gamma = (X,E)\) be any regular graph (not necessarily connected).
 
 Let \(A\) be the adjacency matrix of \(\Gamma\), and let \(J\) be the all \(1\)'s matrix.
 
-Pick \(O\neq B \in \mathrm{Mat}_X(\mathbb{C})\).
+Pick \(B \in \mathrm{Mat}_X(\mathbb{C})\).
 
 \(B\) is a generalized adjacency matrix \index{generalized adjacency matrix}, if
 
 \((i)\) for all vertices \(x,y\in X\), \(B_{xy}\neq 0\) implies \(A_{xy}\neq 0\) or \(x = y\),
 
-\((ii)\) \(B\) is in the subalgebra of \(\mathrm{Mat}_X(\mathbb{C})\) generated by \(A\) and \(J\).
+\((ii)\) \(B\) is in the subalgebra of \(\mathrm{Mat}_X(\mathbb{C})\) generated by \(A\) and \(J\) (this subalgebra contains the identity \(I\)).
 
+We allow \(B = O\): when \(\Gamma\) has no edges, for example the first subconstituent of a graph with \(a_1 = 0\), the matrices of Lemma \ref{lem:generalized-adjacecy-matrix} and Lemma \ref{lem:aplus-aminus} are \(O\).
 \end{definition}
 
 \begin{example}
-\protect\hypertarget{exm:generalized-adjacecy-matrix}{}\label{exm:generalized-adjacecy-matrix}Any nonzero matrix of the form
+\protect\hypertarget{exm:generalized-adjacecy-matrix}{}\label{exm:generalized-adjacecy-matrix}Any matrix of the form
 \[\alpha A + \beta I \quad (\alpha, \beta\in \mathbb{C})\]
 is a generalized adjacency matrix.
 
@@ -8105,7 +8176,8 @@ But this contradicts \(\delta^+_{12}\neq 0\). Hence our assumption \(\Delta_{yz}
 This proves the lemma.
 \end{proof}
 
-\chapter{\texorpdfstring{An Injection from E\textsubscript{11}\textsuperscript{*} to E\textsubscript{22}\textsuperscript{*}}{An Injection from E11* to E22*}}\label{lec38}
+\hypertarget{lec38}{%
+\chapter{\texorpdfstring{An Injection from E\textsubscript{11}\textsuperscript{*} to E\textsubscript{22}\textsuperscript{*}}{An Injection from E11* to E22*}}\label{lec38}}
 
 \textbf{Monday, May 3, 1993}
 
@@ -8176,6 +8248,12 @@ Applying this to \(v\), we find by \eqref{eq:existence-of-v} that
 So, \(g^-_3 = 0\) by Claim 1. But by Lemma \ref{lem:epm-gpm},
 \[g^-_3 = \frac{\theta^*_1-\theta^*_0}{\theta^*_1-\theta^*_3} \neq 0,\]
 a contradiction.
+
+\((ii)\) Let \(z\in X\) with \(\partial(x,z) = \partial(y,z) = 1\). Then \(0\neq\hat{z}\in E^*_{11}V\),
+
+so \(E^*_{22}AE^*_{11}\hat{z}\neq 0\) by \((i)\). But
+\[E^*_{22}AE^*_{11}\hat{z} = \sum_{w\in X,\ \partial(x,w)=\partial(y,w)=2,\ \partial(w,z)=1}\hat{w},\]
+so this sum is not empty, which gives the required \(w\).
 
 \end{proof}
 
@@ -8280,7 +8358,8 @@ Thus,
 
 \end{proof}
 
-\chapter{\texorpdfstring{\(A^+\) and \(A^-\)}{A\^{}+ and A\^{}-}}\label{lec39}
+\hypertarget{lec39}{%
+\chapter{\texorpdfstring{\(A^+\) and \(A^-\)}{A\^{}+ and A\^{}-}}\label{lec39}}
 
 \textbf{Wednesday, May 5, 1993}
 
@@ -8426,6 +8505,8 @@ Fact: With the above assumption,
 \[E^*_1TE^*_1 = \mathrm{Span}(\tilde{J}, E^*_1, \tilde{A}, A^+, A^-)\]
 (may not be independent).
 
+This does not follow from the dimension count alone, since the five matrices could be dependent. It is proved in Lemma \ref{lem:five-span}, whose proof uses only Lemma \ref{lem:endpoint-at-most-one}, not Lemma \ref{lem:tyx-equals-txy}.
+
 \begin{lemma}
 \protect\hypertarget{lem:tyx-equals-txy}{}\label{lem:tyx-equals-txy}If \(\partial(x,y) = 1\), then
 \[T(y)\hat{x} = T(x)\hat{y}.\]
@@ -8441,14 +8522,26 @@ T(x)\hat{y} & = T(x)E^*_1\hat{y}\\
 & = M\mathrm{Span}(\delta_{01}, \delta_{10}, \delta_{11}, \delta^+_{11}, \delta^-_{11}).
 \end{align}
 
-But the identity of these conditions does not change if we interchange \(x\) and \(y\).
+We show that each vector in this span lies in \(T(y)\hat{x}\). Write \(A^{\pm}(y)\) for the
+matrices of Lemma \ref{lem:aplus-aminus} with base vertex \(y\). Then
+\[\delta_{01} = \hat{x},\quad \delta_{10} = E^*_0(y)A\hat{x},\quad
+\delta_{11} = E^*_1(y)A\hat{x},\quad \delta_{12} = E^*_2(y)A\hat{x},\]
+and, by the proof of Lemma \ref{lem:aplus-aminus} at base vertex \(y\), by
+\(\Psi(x,y) = \Psi(y,x)\) (Lemma \ref{lem:map-e11star-to-e22star} \((iv)\)) and by
+Lemma \ref{lem:delta-minus11} \((ii)\),
+\[\delta^+_{11}(x,y) = \delta^+_{11}(y,x) = A^+(y)\hat{x},\qquad
+\delta^-_{11}(x,y) = \delta^-_{11}(y,x) = A^-(y)\hat{x}.\]
+All of these lie in \(T(y)\hat{x}\), and \(T(y)\hat{x}\) is an \(M\)-module, so
+\(T(x)\hat{y}\subseteq T(y)\hat{x}\). The hypotheses are symmetric in \(x\) and \(y\), so the same
+argument with \(x\) and \(y\) interchanged gives \(T(y)\hat{x}\subseteq T(x)\hat{y}\).
 
 Hence,
 \[T(y)\hat{x} = T(x)\hat{y}.\]
 This proves the lemma.
 \end{proof}
 
-\chapter{Structure of 1-Thin DRG}\label{lec40}
+\hypertarget{lec40}{%
+\chapter{Structure of 1-Thin DRG}\label{lec40}}
 
 \textbf{Friday, May 7, 1993}
 
@@ -8535,6 +8628,42 @@ So, \(a_0(W_1), a_0(W_2), a_0(W_3), a_0(W_4)\) are determined by intersection nu
 Let \(\widetilde{m_i}\) denote the multiplicity of \(W_i\) \((1\leq i\leq 4\)), which is equal to the multiplicity of \(a_0(W_i)\) as an eigenvalue of \(\tilde{A}|_{(E^*_1V)_{new}}\).
 
 \begin{lemma}
+\protect\hypertarget{lem:five-span}{}\label{lem:five-span}With the above notation, let \(\lambda_1,\ldots,\lambda_n\) \((n\le 4)\) be the distinct eigenvalues
+of \(\tilde{A}\) on \((E^*_1V)_{new}\), and let \(W_j\) be a thin irreducible \(T\)-module of endpoint \(1\) with \(a_0(W_j) = \lambda_j\). Then the \(4\times n\) matrix
+\[N = \begin{pmatrix} 1 & \cdots & 1\\ \lambda_1 & \cdots & \lambda_n\\
+a^+(W_1) & \cdots & a^+(W_n)\\ a^-(W_1) & \cdots & a^-(W_n)\end{pmatrix}\]
+has rank \(n\). Consequently
+\[E^*_1TE^*_1 = \mathrm{Span}(\tilde{J}, E^*_1, \tilde{A}, A^+, A^-).\]
+\end{lemma}
+
+\begin{proof}
+Put \(\mu = \lambda + 1 = \gamma_0\) and \(x_1(\mu) = b_1 + (a_1+2-c_2)\mu - \mu^2\), so that
+\(\gamma_1 = c_2b_2\mu/x_1(\mu)\) by Theorem \ref{thm:endpoint1}. Each \(W_j\) is thin with
+endpoint \(1\) and diameter \(d\ge D-2\ge 3\), so \(x_1(W_j) = x_1(\mu_j) > 0\).
+
+By Lemma \ref{lem:endpoint-at-most-one},
+\(a^+(W) = \gamma_1/c_2 - 1 - \Psi\) and \(a^-(W) = \lambda(\gamma_1/c_2 - 1 - 2\Psi) - a_2/c_2\).
+Add \((1+\Psi)\) times row 1 to row 3, and \((1+2\Psi)\) times row 2 plus \(a_2/c_2\) times row 1 to
+row 4. The rows become \(1,\ \lambda,\ \gamma_1/c_2,\ \lambda\gamma_1/c_2\). Multiply column \(j\)
+by \(x_1(\mu_j)\neq 0\). Column \(j\) is then the value at \(\mu_j\) of
+\[\bigl(x_1(\mu),\ (\mu-1)x_1(\mu),\ b_2\mu,\ b_2\mu(\mu-1)\bigr).\]
+
+The linear map \(\mathbb{C}^4\to\mathbb{C}[\mu]_{\le 3}\),
+\((\alpha,\beta,\gamma,\delta)\mapsto (\alpha+\beta\mu)x_1(\mu) + b_2\mu(\gamma+\delta\mu)\)
+(after the harmless change of basis \(\lambda=\mu-1\) in the second and fourth rows) is injective: the \(\mu^3\)-coefficient is \(-\beta\),
+so \(\beta=0\); then the constant term is \(\alpha b_1\), so \(\alpha = 0\) because \(b_1\neq 0\);
+then \(b_2\mu(\gamma+\delta\mu)=0\) forces \(\gamma=\delta=0\) because \(b_2\neq 0\).
+So it is onto \(\mathbb{C}[\mu]_{\le 3}\), and by Lagrange interpolation at the \(n\le 4\) distinct
+points \(\mu_j\), the rows span \(\mathbb{C}^n\). Hence \(\mathrm{rank}\,N = n\).
+
+For the span: \(E^*_1TE^*_1\) has the basis \(e_0 = k^{-1}\tilde{J}, e_1,\ldots,e_n\) of primitive
+idempotents (Lemma \ref{lem:tv-thin} (iv)), and \(\tilde{J}, E^*_1, \tilde{A}, A^+, A^-\) have the
+coordinates in the table in the proof of Lemma \ref{lem:tilde-mi} (i). The row of \(\tilde{J}\) is
+\((k, 0, \ldots, 0)\), and the other four rows restricted to \(e_1,\ldots,e_n\) form \(N\). So the
+\(5\times(n+1)\) table has rank \(n+1 = \dim E^*_1TE^*_1\).
+\end{proof}
+
+\begin{lemma}
 \protect\hypertarget{lem:tilde-mi}{}\label{lem:tilde-mi}
 
 With the above notation, we have the following.
@@ -8561,7 +8690,7 @@ Then eigenvalues for each \(e_0, e_1, e_2, e_3, e_4\) are as follows.
 E^*_1 & 1 & 1 & 1 & 1 & 1 \\
 \tilde{A} & a_1 & a_0(W_1) & a_0(W_2) & a_0(W_3) & a_0(W_4)\\
 A^+ & \frac{a_2}{c_2}-\Psi & a^+(W_1)  & a^+(W_2)  & a^+(W_3)  & a^+(W_4)\\
-A^- & \star & a^-(W_1)  & a^-(W_2)  & a^-(W_3)  & a^-(W_4)\\
+A^- & (a_1-1)\frac{a_2}{c_2}+(k-2a_1)\Psi & a^-(W_1)  & a^-(W_2)  & a^-(W_3)  & a^-(W_4)\\
 \hline
 \end{array}\]
 
@@ -8573,14 +8702,10 @@ k & = k,\\
 k & = 1 + \tilde{m}_1 + \tilde{m}_2 + \tilde{m}_3 + \tilde{m}_4,\\
 0 & = a_1 + a_0(W_1)\tilde{m}_1 + a_0(W_2)\tilde{m}_2 + a_0(W_3)\tilde{m}_3 + a_0(W_4)\tilde{m}_4,\\
 0 & = \left(\frac{a_2}{c_2}-\Psi\right) + a^+(W_1)\tilde{m}_1 + a^+(W_2)\tilde{m}_2 + a^+(W_3)\tilde{m}_3 + a^+(W_4)\tilde{m}_4,\\
-0 & = \left(\star\right) + a^-(W_1)\tilde{m}_1 + a^-(W_2)\tilde{m}_2 + a^-(W_3)\tilde{m}_3 + a^-(W_4)\tilde{m}_4.
+0 & = \left((a_1-1)\frac{a_2}{c_2}+(k-2a_1)\Psi\right) + a^-(W_1)\tilde{m}_1 + a^-(W_2)\tilde{m}_2 + a^-(W_3)\tilde{m}_3 + a^-(W_4)\tilde{m}_4.
 \end{align}
 
-The coefficient matrix for \(\tilde{m}_1,\tilde{m}_2, \tilde{m}_3,\tilde{m}_4\) is nonsingular (this is what you need to check and show).
-
-\textbf{HS MEMO}
-
-Computation is not completed.
+Here \(\tilde{m}_i = 0\) for each \(\lambda_i\) that does not occur. Restricted to the columns of the \(\lambda_i\) that occur, the coefficient matrix has full column rank by Lemma \ref{lem:five-span}, so these equations determine the \(\tilde{m}_i\). (The entry of \(A^-\) at \(e_0\) is the eigenvalue computed in the HS MEMO of Lemma \ref{lem:endpoint-at-most-one}.)
 
 \((ii)\) \(\Psi\) is independent of base vertex \(x\).
 
@@ -8678,19 +8803,44 @@ is independent of \(x, y, z\).
 \end{theorem}
 
 \begin{proof}
-Observe that \(z_i\) is the \(zx\) entry in
-\[\Delta = E^*_{i-1}(y)A_{i-1}E^*_1(y)AE^*_1(y)\]
-as
-\[\Delta \hat{x} = \sum_{z\in X, \partial(x,z)=i, \partial(y,z)=i-1}z_i(x,y,z)\hat{z}.\]
-Hence, \(z_i(x,y,z)\) is independent of \(z\).
+Fix \(i\) and write \(z_i(x,y,z)\) for the number in the statement.
 
-So, \(z_i(x,y,z)\) is determined by intersection numbers and \(\Psi = \Psi(x,y)\), which is independent of \(x, y\) as well.
+\emph{Step 1: independence of \(z\).} Fix the edge \(xy\) and put
+\(\Delta = E^*_{i-1}(y)A_{i-1}E^*_1(y)AE^*_1(y)\in T(y)\). For \(\partial(x,z)=i\),
+\(\partial(y,z)=i-1\), the \(zx\) entry of \(\Delta\) is \(z_i(x,y,z)\), so
+\[E^*_i(x)\Delta\hat{x} = \sum_{z\in X,\ \partial(x,z)=i,\ \partial(y,z)=i-1} z_i(x,y,z)\hat{z}
+\in E^*_{i,i-1}H,\]
+with \(H = T(y)\hat{x}\). By Lemma \ref{lem:h} \((ii)\), \(E^*_{i,i-1}H = \mathrm{Span}(\delta_{i,i-1})\),
+so \(z_i(x,y,z) =: z_i(x,y)\) does not depend on \(z\).
+
+\emph{Step 2: a diagonal entry.} Put \(S(x,y) = \sum_z z_i(x,y,z)\) over
+\(z\in\Gamma_i(x)\cap\Gamma_{i-1}(y)\). By Step 1, \(S(x,y) = p^1_{i,i-1}\,z_i(x,y)\), and
+\(p^1_{i,i-1}>0\). Counting pairs \((w,z)\) with \(w\in\Gamma(x)\cap\Gamma(y)\),
+\(\partial(w,z)=i-1\), \(\partial(y,z)=i-1\), \(\partial(x,z)=i\) in two ways,
+\[S(x,y) = \bigl(E^*_1(y)\,AE^*_1(y)A_{i-1}E^*_{i-1}(y)A_i\,E^*_1(y)\bigr)_{xx}
+= \bigl(E^*_1(x)\,AE^*_1(x)A_{i-1}E^*_i(x)A_{i-1}\,E^*_1(x)\bigr)_{yy}.\]
+The first matrix lies in \(E^*_1(y)T(y)E^*_1(y)\) and the second in \(E^*_1(x)T(x)E^*_1(x)\).
+
+\emph{Step 3: constant diagonals.} Every \(B\in E^*_1TE^*_1\) has constant diagonal on \(\Gamma(x)\):
+by Lemma \ref{lem:five-span}, \(B = \alpha\tilde{J}+\beta E^*_1+\gamma\tilde{A}+\varepsilon A^++\zeta A^-\), and
+\(\tilde{A}, A^+, A^-\) have zero diagonal (Lemma \ref{lem:aplus-aminus}), so \(B_{uu} = \alpha+\beta\)
+for all \(u\in\Gamma(x)\). Applying this at base \(y\) and at base \(x\) to the two matrices of Step 2,
+\[z_i(x,y) = z_i(x',y)\ \ (x,x'\in\Gamma(y)),\qquad z_i(x,y) = z_i(x,y')\ \ (y,y'\in\Gamma(x)).\]
+
+\emph{Step 4: all edges.} If \(a_1 = 0\), then \(z_i = 0\) for every \(x,y,z\). If \(a_1\neq 0\), pick
+\(w\in\Gamma(x)\cap\Gamma(y)\); by Step 3,
+\(z_i(x,y) = z_i(x,w) = z_i(y,w) = z_i(y,x)\), so \(z_i\) is symmetric on each edge. Moving one end
+at a time along a path, \(\Gamma\) being connected, \(z_i(x,y)\) is the same for all edges \(xy\).
+
+This proof does not use Lemma \ref{lem:tilde-mi} \((ii)\). An explicit expression of \(z_i\) in the intersection numbers and \(\Psi\) is not given here.
 \end{proof}
 
-\appendix
+\hypertarget{appendix-appendix}{%
+\appendix}
 
 
-\chapter{Open Problems}\label{prob}
+\hypertarget{prob}{%
+\chapter{Open Problems}\label{prob}}
 
 \textbf{Some Open Problems Concerning Distance-Regular Graphs, the Thin Condition, and the \(Q\)-Polynomial Property}
 
@@ -8806,15 +8956,15 @@ There are a number of additional problems in section 7 of the thick paper I hand
 
 For each of the above problems, I have a good deal of background information to communicate, but unfortunately in most cases it is not in published form! If you tell me what problem you want to focus on, I can tailor a series of lectures this summer towards communicating what I know on the subject. But one key point: Often ``I don't know what I know''. If you are constantly asking probing questions of me it makes my job a lot easier: it often reminds me of information that is relevant that I had forgotten, or that I had forgotten was relevant.
 
-\chapter{Comparison Table}\label{table}
+\hypertarget{table}{%
+\chapter{Comparison Table}\label{table}}
 
 We list Definitions, Theorems, Lemmas, etc. with the numbers in the original handwritten note.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1154}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6795}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2051}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6795}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2051}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Chapter
@@ -8963,9 +9113,9 @@ Old Numbering
 & Theorem \ref{thm:zi} & Theorem 77 \\
 & & \\
 \end{longtable}
-}
 
-\chapter{Technical Memo}\label{memo}
+\hypertarget{memo}{%
+\chapter{Technical Memo}\label{memo}}
 
 This note was created with the \texttt{bookdown} package on RStudio.
 
@@ -9027,7 +9177,8 @@ E. Local Repository
 All source files are in the
 \href{https://github.com/icu-hsuzuki/t-algebra}{GitHub Repository}.
 
-\section{To Do List}\label{to-do-list}
+\hypertarget{to-do-list}{%
+\section{To Do List}\label{to-do-list}}
 
 \begin{itemize}
 \item
@@ -9104,7 +9255,7 @@ A & = B\\
   Style of citation in PDF
 \end{itemize}
 
-\bibliography{book.bib,packages.bib}
+  \bibliography{book.bib,packages.bib}
 
 \printindex
 

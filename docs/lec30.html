@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 30 \(R, F, L\) Matrices | Lecture Note on Terwilliger Algebra</title>
   <meta name="description" content="This is a lecture note using the bookdown package. The output format for this example is bookdown::gitbook." />
-  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 30 \(R, F, L\) Matrices | Lecture Note on Terwilliger Algebra" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="P. Terwilliger, edited by H. Suzuki" />
 
 
-<meta name="date" content="2026-12-10" />
+<meta name="date" content="2026-12-14" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,7 +32,7 @@
   
 <link rel="prev" href="lec29.html"/>
 <link rel="next" href="lec31.html"/>
-<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
@@ -344,11 +344,12 @@ Then the following hold.</p>
 <div class="line-block"><span class="math inline">\((i)\)</span> <span class="math inline">\(FR^2E^*_j \in \mathrm{Span}(RFRE^*_j, R^2FE^*_j, R^2E^*_j)\)</span>, <span class="math inline">\((0\leq j\leq D-3)\)</span>.</div>
 <div class="line-block"><span class="math inline">\((ii)\)</span> <span class="math inline">\(R^2FE^*_j \in \mathrm{Span}(RFRE^*_j, FR^2E^*_j, R^2E^*_j)\)</span>, <span class="math inline">\((1\leq j\leq D-2)\)</span>.</div>
 <div class="line-block"><span class="math inline">\((iii)\)</span> <span class="math inline">\(LR^2E^*_j \in \mathrm{Span}(RLRE^*_j, R^2LE^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)\)</span>, <span class="math inline">\((0\leq j\leq D-3)\)</span>.</div>
-<div class="line-block"><span class="math inline">\((iv)\)</span> <span class="math inline">\(R^2LE^*_j \in \mathrm{Span}(RLRE^*_j, LR^2E^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)\)</span>, <span class="math inline">\((1\leq j\leq D)\)</span>.</div>
+<div class="line-block"><span class="math inline">\((iv)\)</span> <span class="math inline">\(R^2LE^*_j \in \mathrm{Span}(RLRE^*_j, LR^2E^*_j, F^2RE^*_j, FRFE^*_j, RF^2E^*_j, RFE^*_j, FRE^*_j, RE^*_j)\)</span>, <span class="math inline">\((2\leq j\leq D)\)</span>.</div>
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-67" class="proof"><em>Proof</em>. </span>Immediate from Theorem <a href="lec30.html#thm:rfl-relations">30.1</a>, and Lemma <a href="lec30.html#lem:epm-gpm">30.1</a>.</p>
 </div>
+<p><strong>Note.</strong> In <span class="math inline">\((iv)\)</span>, <span class="math inline">\(j = 1\)</span> is excluded: the coefficient needed there is the numerator of <span class="math inline">\(e^-_2\)</span>, which Lemma <a href="lec30.html#lem:epm-gpm">30.1</a> does not cover and which can vanish. For the <span class="math inline">\(7\)</span>-cycle with <span class="math inline">\(x = 0\)</span> (<span class="math inline">\(D = 3\)</span>, <span class="math inline">\(Q\)</span>-polynomial), <span class="math inline">\(R^2LE^*_1\)</span> sends <span class="math inline">\(\hat{1}\)</span> and <span class="math inline">\(\hat{6}\)</span> to <span class="math inline">\(\hat{2}+\hat{5}\)</span>, while the span on the right reduces to <span class="math inline">\(\mathrm{Span}(RE^*_1)\)</span>, which sends <span class="math inline">\(\hat{1}\mapsto\hat{2}\)</span> and <span class="math inline">\(\hat{6}\mapsto\hat{5}\)</span>.</p>
 <div class="hs">
 <p><strong>HS MEMO</strong></p>
 <p>By Theorem <a href="lec30.html#thm:rfl-relations">30.1</a>, and Lemma <a href="lec30.html#lem:epm-gpm">30.1</a>, we have the following, but similarly we can obtain the above.</p>
@@ -379,42 +380,42 @@ Then the following hold.</p>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-  "sharing": {
-    "github": false,
-    "facebook": true,
-    "twitter": true,
-    "linkedin": false,
-    "weibo": false,
-    "instapaper": false,
-    "vk": false,
-    "whatsapp": false,
-    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-  },
-  "fontsettings": {
-    "theme": "white",
-    "family": "sans",
-    "size": 2
-  },
-  "edit": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/30-lecture30.Rmd",
-    "text": "Edit"
-  },
-  "history": {
-    "link": null,
-    "text": null
-  },
-  "view": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/master/30-lecture30.Rmd",
-    "text": null
-  },
-  "download": ["t-algebra.pdf"],
-  "search": {
-    "engine": "fuse",
-    "options": null
-  },
-  "toc": {
-    "collapse": "subsection"
-  }
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/30-lecture30.Rmd",
+"text": "Edit"
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/master/30-lecture30.Rmd",
+"text": null
+},
+"download": ["t-algebra.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
 });
 });
 </script>

@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 40 Structure of 1-Thin DRG | Lecture Note on Terwilliger Algebra</title>
   <meta name="description" content="This is a lecture note using the bookdown package. The output format for this example is bookdown::gitbook." />
-  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 40 Structure of 1-Thin DRG | Lecture Note on Terwilliger Algebra" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="P. Terwilliger, edited by H. Suzuki" />
 
 
-<meta name="date" content="2026-12-10" />
+<meta name="date" content="2026-12-14" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,7 +32,7 @@
   
 <link rel="prev" href="lec39.html"/>
 <link rel="next" href="prob.html"/>
-<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
@@ -236,13 +236,44 @@ A^-v &amp; = \left(a_1\left(\frac{a_2}{c_2}-\Psi\right) - \left(\frac{a_2}{c_2}-
 <p>So, <span class="math inline">\(a_0(W_1), a_0(W_2), a_0(W_3), a_0(W_4)\)</span> are determined by intersection numbers.</p>
 <p>Let <span class="math inline">\(\widetilde{m_i}\)</span> denote the multiplicity of <span class="math inline">\(W_i\)</span> <span class="math inline">\((1\leq i\leq 4\)</span>), which is equal to the multiplicity of <span class="math inline">\(a_0(W_i)\)</span> as an eigenvalue of <span class="math inline">\(\tilde{A}|_{(E^*_1V)_{new}}\)</span>.</p>
 <div class="lemma">
-<p><span id="lem:tilde-mi" class="lemma"><strong>Lemma 40.2  </strong></span>With the above notation, we have the following.</p>
+<p><span id="lem:five-span" class="lemma"><strong>Lemma 40.2  </strong></span>With the above notation, let <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> <span class="math inline">\((n\le 4)\)</span> be the distinct eigenvalues
+of <span class="math inline">\(\tilde{A}\)</span> on <span class="math inline">\((E^*_1V)_{new}\)</span>, and let <span class="math inline">\(W_j\)</span> be a thin irreducible <span class="math inline">\(T\)</span>-module of endpoint <span class="math inline">\(1\)</span> with <span class="math inline">\(a_0(W_j) = \lambda_j\)</span>. Then the <span class="math inline">\(4\times n\)</span> matrix
+<span class="math display">\[N = \begin{pmatrix} 1 &amp; \cdots &amp; 1\\ \lambda_1 &amp; \cdots &amp; \lambda_n\\
+a^+(W_1) &amp; \cdots &amp; a^+(W_n)\\ a^-(W_1) &amp; \cdots &amp; a^-(W_n)\end{pmatrix}\]</span>
+has rank <span class="math inline">\(n\)</span>. Consequently
+<span class="math display">\[E^*_1TE^*_1 = \mathrm{Span}(\tilde{J}, E^*_1, \tilde{A}, A^+, A^-).\]</span></p>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-89" class="proof"><em>Proof</em>. </span>Put <span class="math inline">\(\mu = \lambda + 1 = \gamma_0\)</span> and <span class="math inline">\(x_1(\mu) = b_1 + (a_1+2-c_2)\mu - \mu^2\)</span>, so that
+<span class="math inline">\(\gamma_1 = c_2b_2\mu/x_1(\mu)\)</span> by Theorem <a href="lec16.html#thm:endpoint1">16.1</a>. Each <span class="math inline">\(W_j\)</span> is thin with
+endpoint <span class="math inline">\(1\)</span> and diameter <span class="math inline">\(d\ge D-2\ge 3\)</span>, so <span class="math inline">\(x_1(W_j) = x_1(\mu_j) &gt; 0\)</span>.</p>
+<p>By Lemma <a href="lec40.html#lem:endpoint-at-most-one">40.1</a>,
+<span class="math inline">\(a^+(W) = \gamma_1/c_2 - 1 - \Psi\)</span> and <span class="math inline">\(a^-(W) = \lambda(\gamma_1/c_2 - 1 - 2\Psi) - a_2/c_2\)</span>.
+Add <span class="math inline">\((1+\Psi)\)</span> times row 1 to row 3, and <span class="math inline">\((1+2\Psi)\)</span> times row 2 plus <span class="math inline">\(a_2/c_2\)</span> times row 1 to
+row 4. The rows become <span class="math inline">\(1,\ \lambda,\ \gamma_1/c_2,\ \lambda\gamma_1/c_2\)</span>. Multiply column <span class="math inline">\(j\)</span>
+by <span class="math inline">\(x_1(\mu_j)\neq 0\)</span>. Column <span class="math inline">\(j\)</span> is then the value at <span class="math inline">\(\mu_j\)</span> of
+<span class="math display">\[\bigl(x_1(\mu),\ (\mu-1)x_1(\mu),\ b_2\mu,\ b_2\mu(\mu-1)\bigr).\]</span></p>
+<p>The linear map <span class="math inline">\(\mathbb{C}^4\to\mathbb{C}[\mu]_{\le 3}\)</span>,
+<span class="math inline">\((\alpha,\beta,\gamma,\delta)\mapsto (\alpha+\beta\mu)x_1(\mu) + b_2\mu(\gamma+\delta\mu)\)</span>
+(after the harmless change of basis <span class="math inline">\(\lambda=\mu-1\)</span> in the second and fourth rows) is injective: the <span class="math inline">\(\mu^3\)</span>-coefficient is <span class="math inline">\(-\beta\)</span>,
+so <span class="math inline">\(\beta=0\)</span>; then the constant term is <span class="math inline">\(\alpha b_1\)</span>, so <span class="math inline">\(\alpha = 0\)</span> because <span class="math inline">\(b_1\neq 0\)</span>;
+then <span class="math inline">\(b_2\mu(\gamma+\delta\mu)=0\)</span> forces <span class="math inline">\(\gamma=\delta=0\)</span> because <span class="math inline">\(b_2\neq 0\)</span>.
+So it is onto <span class="math inline">\(\mathbb{C}[\mu]_{\le 3}\)</span>, and by Lagrange interpolation at the <span class="math inline">\(n\le 4\)</span> distinct
+points <span class="math inline">\(\mu_j\)</span>, the rows span <span class="math inline">\(\mathbb{C}^n\)</span>. Hence <span class="math inline">\(\mathrm{rank}\,N = n\)</span>.</p>
+<p>For the span: <span class="math inline">\(E^*_1TE^*_1\)</span> has the basis <span class="math inline">\(e_0 = k^{-1}\tilde{J}, e_1,\ldots,e_n\)</span> of primitive
+idempotents (Lemma <a href="lec34.html#lem:tv-thin">34.3</a> (iv)), and <span class="math inline">\(\tilde{J}, E^*_1, \tilde{A}, A^+, A^-\)</span> have the
+coordinates in the table in the proof of Lemma <a href="lec40.html#lem:tilde-mi">40.3</a> (i). The row of <span class="math inline">\(\tilde{J}\)</span> is
+<span class="math inline">\((k, 0, \ldots, 0)\)</span>, and the other four rows restricted to <span class="math inline">\(e_1,\ldots,e_n\)</span> form <span class="math inline">\(N\)</span>. So the
+<span class="math inline">\(5\times(n+1)\)</span> table has rank <span class="math inline">\(n+1 = \dim E^*_1TE^*_1\)</span>.</p>
+</div>
+<div class="lemma">
+<p><span id="lem:tilde-mi" class="lemma"><strong>Lemma 40.3  </strong></span>With the above notation, we have the following.</p>
 <div class="line-block"><span class="math inline">\((i)\)</span> <span class="math inline">\(\tilde{m}_1\)</span>, <span class="math inline">\(\tilde{m}_2\)</span>, <span class="math inline">\(\tilde{m}_3\)</span>, <span class="math inline">\(\tilde{m}_4\)</span> are determined from intersection numbers and <span class="math inline">\(\Psi\)</span>.</div>
 <div class="line-block"><span class="math inline">\((ii)\)</span> <span class="math inline">\(\tilde{m}_i\)</span> is independent of vertex <span class="math inline">\(x\)</span>. <span class="math inline">\((1\leq i\leq 4)\)</span>.</div>
 <div class="line-block"><span class="math inline">\((iii)\)</span> <span class="math inline">\(\ell:= \dim E^*_1TE^*_1\)</span> is independent of <span class="math inline">\(x\)</span>.</div>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-89" class="proof"><em>Proof</em>. </span></p>
+<p><span id="unlabeled-div-90" class="proof"><em>Proof</em>. </span></p>
 <div class="line-block"><span class="math inline">\((i)\)</span> Let <span class="math inline">\(e_i\in E^*_1TE^*_1\)</span> <span class="math inline">\((1\leq i\leq 4)\)</span> denote the orthogonal projection on to the maximal eigenspace of <span class="math inline">\((E^*_1V)_{new}\)</span> corresponding to <span class="math inline">\(\lambda_i = a_0(W_i)\)</span>. (<span class="math inline">\(e_i=0\)</span> if and only if <span class="math inline">\(\lambda_i\)</span> does not appear.) Set</div>
 <p><span class="math display">\[e_0 = \frac{1}{k}\tilde{J}.\]</span>
 Then eigenvalues for each <span class="math inline">\(e_0, e_1, e_2, e_3, e_4\)</span> are as follows.
@@ -253,7 +284,7 @@ Then eigenvalues for each <span class="math inline">\(e_0, e_1, e_2, e_3, e_4\)<
 E^*_1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 \\
 \tilde{A} &amp; a_1 &amp; a_0(W_1) &amp; a_0(W_2) &amp; a_0(W_3) &amp; a_0(W_4)\\
 A^+ &amp; \frac{a_2}{c_2}-\Psi &amp; a^+(W_1)  &amp; a^+(W_2)  &amp; a^+(W_3)  &amp; a^+(W_4)\\
-A^- &amp; \star &amp; a^-(W_1)  &amp; a^-(W_2)  &amp; a^-(W_3)  &amp; a^-(W_4)\\
+A^- &amp; (a_1-1)\frac{a_2}{c_2}+(k-2a_1)\Psi &amp; a^-(W_1)  &amp; a^-(W_2)  &amp; a^-(W_3)  &amp; a^-(W_4)\\
 \hline
 \end{array}\]</span></p>
 <p>Observe that <span class="math inline">\(e^2_i = e_i\)</span>, <span class="math inline">\(\mathrm{trace} \:e_i = \mathrm{rank}\:e_i = \tilde{m}_i\)</span> <span class="math inline">\((1\leq i\leq 4)\)</span>, and <span class="math inline">\(\mathrm{trace}\: e_0 = \mathrm{rank}\:e_0 = 1\)</span>.</p>
@@ -263,13 +294,9 @@ k &amp; = k,\\
 k &amp; = 1 + \tilde{m}_1 + \tilde{m}_2 + \tilde{m}_3 + \tilde{m}_4,\\
 0 &amp; = a_1 + a_0(W_1)\tilde{m}_1 + a_0(W_2)\tilde{m}_2 + a_0(W_3)\tilde{m}_3 + a_0(W_4)\tilde{m}_4,\\
 0 &amp; = \left(\frac{a_2}{c_2}-\Psi\right) + a^+(W_1)\tilde{m}_1 + a^+(W_2)\tilde{m}_2 + a^+(W_3)\tilde{m}_3 + a^+(W_4)\tilde{m}_4,\\
-0 &amp; = \left(\star\right) + a^-(W_1)\tilde{m}_1 + a^-(W_2)\tilde{m}_2 + a^-(W_3)\tilde{m}_3 + a^-(W_4)\tilde{m}_4.
+0 &amp; = \left((a_1-1)\frac{a_2}{c_2}+(k-2a_1)\Psi\right) + a^-(W_1)\tilde{m}_1 + a^-(W_2)\tilde{m}_2 + a^-(W_3)\tilde{m}_3 + a^-(W_4)\tilde{m}_4.
 \end{align}\]</span></p>
-<p>The coefficient matrix for <span class="math inline">\(\tilde{m}_1,\tilde{m}_2, \tilde{m}_3,\tilde{m}_4\)</span> is nonsingular (this is what you need to check and show).</p>
-<div class="hs">
-<p><strong>HS MEMO</strong></p>
-<p>Computation is not completed.</p>
-</div>
+<p>Here <span class="math inline">\(\tilde{m}_i = 0\)</span> for each <span class="math inline">\(\lambda_i\)</span> that does not occur. Restricted to the columns of the <span class="math inline">\(\lambda_i\)</span> that occur, the coefficient matrix has full column rank by Lemma <a href="lec40.html#lem:five-span">40.2</a>, so these equations determine the <span class="math inline">\(\tilde{m}_i\)</span>. (The entry of <span class="math inline">\(A^-\)</span> at <span class="math inline">\(e_0\)</span> is the eigenvalue computed in the HS MEMO of Lemma <a href="lec40.html#lem:endpoint-at-most-one">40.1</a>.)</p>
 <div class="line-block"><span class="math inline">\((ii)\)</span> <span class="math inline">\(\Psi\)</span> is independent of base vertex <span class="math inline">\(x\)</span>.</div>
 <div class="line-block"><span class="math inline">\((iii)\)</span> We have</div>
 <p><span class="math display">\[\begin{align}
@@ -288,13 +315,13 @@ Hence,
 is a <span class="math inline">\(T(x,y)\)</span>-module.
 <span class="math inline">\(T(x,y) \subseteq \mathrm{Mat}_X(\mathbb{C})\)</span> is generated by <span class="math inline">\(M\)</span>, <span class="math inline">\(M^*(x)\)</span>, <span class="math inline">\(M^*(y)\)</span>.</p>
 <div class="lemma">
-<p><span id="lem:h" class="lemma"><strong>Lemma 40.3  </strong></span>With the above notation, we have the following.</p>
+<p><span id="lem:h" class="lemma"><strong>Lemma 40.4  </strong></span>With the above notation, we have the following.</p>
 <div class="line-block"><span class="math inline">\((i)\)</span> <span class="math inline">\(E^*_{i,i+1}H = \mathrm{Span}(\delta_{i,i+1}) \quad (0\leq i\leq D-1)\)</span>.</div>
 <div class="line-block"><span class="math inline">\((ii)\)</span> <span class="math inline">\(E^*_{i+1,i}H = \mathrm{Span}(\delta_{i+1,i}) \quad (0\leq i\leq D-1)\)</span>.</div>
 <div class="line-block"><span class="math inline">\((iii)\)</span> <span class="math inline">\(\dim E^*_{i,i}H = \ell-2 \leq 3 \quad (1\leq i\leq D-1)\)</span>.</div>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-90" class="proof"><em>Proof</em>. </span></p>
+<p><span id="unlabeled-div-91" class="proof"><em>Proof</em>. </span></p>
 <div class="line-block"><span class="math inline">\((i)\)</span> <span class="math inline">\(\supseteq\)</span>: We have</div>
 <p><span class="math display">\[\delta_{i,i+1} = E^*_iA_{i+1}\hat{y} \in T(x)\hat{y} = H.\]</span></p>
 <div class="line-block"><span class="math inline">\(\subseteq\)</span>: Pick <span class="math inline">\(h\in E^*_{i,i+1}H\)</span>. Then <span class="math inline">\(h = R^{i-1}v\)</span>, where <span class="math inline">\(v = (R^{-1})^{i-1}h\in E^*_1V\)</span>.</div>
@@ -339,12 +366,31 @@ is one-to-one and onto if <span class="math inline">\(i\leq D\)</span>.</p>
 is independent of <span class="math inline">\(x, y, z\)</span>.</p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-91" class="proof"><em>Proof</em>. </span>Observe that <span class="math inline">\(z_i\)</span> is the <span class="math inline">\(zx\)</span> entry in
-<span class="math display">\[\Delta = E^*_{i-1}(y)A_{i-1}E^*_1(y)AE^*_1(y)\]</span>
-as
-<span class="math display">\[\Delta \hat{x} = \sum_{z\in X, \partial(x,z)=i, \partial(y,z)=i-1}z_i(x,y,z)\hat{z}.\]</span>
-Hence, <span class="math inline">\(z_i(x,y,z)\)</span> is independent of <span class="math inline">\(z\)</span>.</p>
-<p>So, <span class="math inline">\(z_i(x,y,z)\)</span> is determined by intersection numbers and <span class="math inline">\(\Psi = \Psi(x,y)\)</span>, which is independent of <span class="math inline">\(x, y\)</span> as well.</p>
+<p><span id="unlabeled-div-92" class="proof"><em>Proof</em>. </span>Fix <span class="math inline">\(i\)</span> and write <span class="math inline">\(z_i(x,y,z)\)</span> for the number in the statement.</p>
+<p><em>Step 1: independence of <span class="math inline">\(z\)</span>.</em> Fix the edge <span class="math inline">\(xy\)</span> and put
+<span class="math inline">\(\Delta = E^*_{i-1}(y)A_{i-1}E^*_1(y)AE^*_1(y)\in T(y)\)</span>. For <span class="math inline">\(\partial(x,z)=i\)</span>,
+<span class="math inline">\(\partial(y,z)=i-1\)</span>, the <span class="math inline">\(zx\)</span> entry of <span class="math inline">\(\Delta\)</span> is <span class="math inline">\(z_i(x,y,z)\)</span>, so
+<span class="math display">\[E^*_i(x)\Delta\hat{x} = \sum_{z\in X,\ \partial(x,z)=i,\ \partial(y,z)=i-1} z_i(x,y,z)\hat{z}
+\in E^*_{i,i-1}H,\]</span>
+with <span class="math inline">\(H = T(y)\hat{x}\)</span>. By Lemma <a href="lec40.html#lem:h">40.4</a> <span class="math inline">\((ii)\)</span>, <span class="math inline">\(E^*_{i,i-1}H = \mathrm{Span}(\delta_{i,i-1})\)</span>,
+so <span class="math inline">\(z_i(x,y,z) =: z_i(x,y)\)</span> does not depend on <span class="math inline">\(z\)</span>.</p>
+<p><em>Step 2: a diagonal entry.</em> Put <span class="math inline">\(S(x,y) = \sum_z z_i(x,y,z)\)</span> over
+<span class="math inline">\(z\in\Gamma_i(x)\cap\Gamma_{i-1}(y)\)</span>. By Step 1, <span class="math inline">\(S(x,y) = p^1_{i,i-1}\,z_i(x,y)\)</span>, and
+<span class="math inline">\(p^1_{i,i-1}&gt;0\)</span>. Counting pairs <span class="math inline">\((w,z)\)</span> with <span class="math inline">\(w\in\Gamma(x)\cap\Gamma(y)\)</span>,
+<span class="math inline">\(\partial(w,z)=i-1\)</span>, <span class="math inline">\(\partial(y,z)=i-1\)</span>, <span class="math inline">\(\partial(x,z)=i\)</span> in two ways,
+<span class="math display">\[S(x,y) = \bigl(E^*_1(y)\,AE^*_1(y)A_{i-1}E^*_{i-1}(y)A_i\,E^*_1(y)\bigr)_{xx}
+= \bigl(E^*_1(x)\,AE^*_1(x)A_{i-1}E^*_i(x)A_{i-1}\,E^*_1(x)\bigr)_{yy}.\]</span>
+The first matrix lies in <span class="math inline">\(E^*_1(y)T(y)E^*_1(y)\)</span> and the second in <span class="math inline">\(E^*_1(x)T(x)E^*_1(x)\)</span>.</p>
+<p><em>Step 3: constant diagonals.</em> Every <span class="math inline">\(B\in E^*_1TE^*_1\)</span> has constant diagonal on <span class="math inline">\(\Gamma(x)\)</span>:
+by Lemma <a href="lec40.html#lem:five-span">40.2</a>, <span class="math inline">\(B = \alpha\tilde{J}+\beta E^*_1+\gamma\tilde{A}+\varepsilon A^++\zeta A^-\)</span>, and
+<span class="math inline">\(\tilde{A}, A^+, A^-\)</span> have zero diagonal (Lemma <a href="lec39.html#lem:aplus-aminus">39.3</a>), so <span class="math inline">\(B_{uu} = \alpha+\beta\)</span>
+for all <span class="math inline">\(u\in\Gamma(x)\)</span>. Applying this at base <span class="math inline">\(y\)</span> and at base <span class="math inline">\(x\)</span> to the two matrices of Step 2,
+<span class="math display">\[z_i(x,y) = z_i(x&#39;,y)\ \ (x,x&#39;\in\Gamma(y)),\qquad z_i(x,y) = z_i(x,y&#39;)\ \ (y,y&#39;\in\Gamma(x)).\]</span></p>
+<p><em>Step 4: all edges.</em> If <span class="math inline">\(a_1 = 0\)</span>, then <span class="math inline">\(z_i = 0\)</span> for every <span class="math inline">\(x,y,z\)</span>. If <span class="math inline">\(a_1\neq 0\)</span>, pick
+<span class="math inline">\(w\in\Gamma(x)\cap\Gamma(y)\)</span>; by Step 3,
+<span class="math inline">\(z_i(x,y) = z_i(x,w) = z_i(y,w) = z_i(y,x)\)</span>, so <span class="math inline">\(z_i\)</span> is symmetric on each edge. Moving one end
+at a time along a path, <span class="math inline">\(\Gamma\)</span> being connected, <span class="math inline">\(z_i(x,y)\)</span> is the same for all edges <span class="math inline">\(xy\)</span>.</p>
+<p>This proof does not use Lemma <a href="lec40.html#lem:tilde-mi">40.3</a> <span class="math inline">\((ii)\)</span>. An explicit expression of <span class="math inline">\(z_i\)</span> in the intersection numbers and <span class="math inline">\(\Psi\)</span> is not given here.</p>
 </div>
 
 </div>
@@ -371,42 +417,42 @@ Hence, <span class="math inline">\(z_i(x,y,z)\)</span> is independent of <span c
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-  "sharing": {
-    "github": false,
-    "facebook": true,
-    "twitter": true,
-    "linkedin": false,
-    "weibo": false,
-    "instapaper": false,
-    "vk": false,
-    "whatsapp": false,
-    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-  },
-  "fontsettings": {
-    "theme": "white",
-    "family": "sans",
-    "size": 2
-  },
-  "edit": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/40-lecture40.Rmd",
-    "text": "Edit"
-  },
-  "history": {
-    "link": null,
-    "text": null
-  },
-  "view": {
-    "link": "https://github.com/icu-hsuzuki/t-algebra/master/40-lecture40.Rmd",
-    "text": null
-  },
-  "download": ["t-algebra.pdf"],
-  "search": {
-    "engine": "fuse",
-    "options": null
-  },
-  "toc": {
-    "collapse": "subsection"
-  }
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/edit/master/40-lecture40.Rmd",
+"text": "Edit"
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": "https://github.com/icu-hsuzuki/t-algebra/master/40-lecture40.Rmd",
+"text": null
+},
+"download": ["t-algebra.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
 });
 });
 </script>
