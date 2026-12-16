@@ -27,7 +27,7 @@ So, $E_0W_i \neq 0$ for some $i$. Then,
 $$\delta \in E_0W_i \subseteq W_i.$$
 Observe: $T\delta$ is an irreducible $T$-module.
 
-Since $\delta\in W$ and $W$ is a $T$-module, $T\delta \subseteq W$. As $W$ is irreducible, $T\delta = W$.
+Since $\delta\in W_i$ and $W_i$ is a $T$-module, $T\delta \subseteq W_i$. As $W_i$ is irreducible, $T\delta = W_i$.
 
 Observe: $T\delta = T\hat{x}$.
 
@@ -48,6 +48,10 @@ Since $r(W) = 0$, $E^*_0W \neq 0$.
 Hence, $\hat{x}\in W$ and $T\hat{x} \subseteq W$. 
 
 By the irreducibility, we have $T\hat{x} = W$.
+:::
+
+:::{.definition #trivial-module}
+The irreducible $T(x)$-module $T(x)\delta = T(x)\hat{x}$ of Lemma \@ref(lem:principal-module) is called the _trivial $T(x)$-module_\index{trivial module}, also called the _primary $T(x)$-module_\index{primary module}.
 :::
 
 :::{.lemma #baiparite-principal}

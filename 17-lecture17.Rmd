@@ -120,7 +120,8 @@ $$g\hat{x} = \widehat{gx} \quad \text{for all }x\in X.$$
 :::{.example #centralizer-alg}
 Let $G$ be any finite group. $G$ acts on $X = G$ by conjugation.
 $$G\times X \to X, \quad (g,x)\mapsto gxg^{-1}.$$
-Let $C_0, C_1, \ldots, C_D$ denote orbits (i.e., conjugacy classes), and let $C_0 = \{1_G\}$.
+Let $C_0, C_1, \ldots, C_D$ denote the orbits (i.e., the conjugacy classes), and let $C_0 = \{1_G\}$. For $0\leq i\leq D$, define
+$$R_i = \{(x,y)\in X\times X\mid x^{-1}y\in C_i\}.$$
 Claim that $Y = (X, \{R_i\}_{0\leq i\leq D})$ is a commutative scheme (not symmetric in general).
 
 | $(i)$ $R_0 = \{xx\mid x\in X\}$ as $C_0 = \{1_G\}$.
@@ -129,14 +130,20 @@ Claim that $Y = (X, \{R_i\}_{0\leq i\leq D})$ is a commutative scheme (not symme
 
 | $(iii)$ $R_i^\top = R_{i'}$, where $C_{i'} = \{g^{-1}\mid g\in C_i\}$.
 
-| $(iv)$ Set $H = G\oplus G$, the direct sum. Then $H$ acts on $X = G$:
-$$\text{for all }h = (g,gz), \text{for all }x\in X, \quad h(x) = gx(gz)^{-1} = gxz^{-1}g^{-1}.$$
-$$R_i = \{(x,y)\mid x^{-1}y\in C_i\}, \; h_i\in C_i, \; x^{-1}y = gh_ig^{-1}.$$
+| $(iv)$ $R_0, \ldots, R_D$ are the orbits of a group acting on $X\times X$. Set $H = G\times G$, the direct product. Then $H$ acts on $X = G$ by
+$$(g_1, g_2)x = g_1xg_2^{-1} \quad \text{for all }\; (g_1,g_2)\in H, \; x\in X,$$
+and hence on $X\times X$ by $h(x,y) = (hx, hy)$.
+
+Each $R_i$ is $H$-invariant: for $(x,y)\in R_i$ and $h = (g_1,g_2)\in H$,
+$$(g_1xg_2^{-1})^{-1}(g_1yg_2^{-1}) = g_2(x^{-1}y)g_2^{-1}\in C_i,$$
+because $C_i$ is a conjugacy class. So $h(x,y)\in R_i$.
+
+$H$ is transitive on each $R_i$: fix $h_i\in C_i$. For $(x,y)\in R_i$, write $x^{-1}y = gh_ig^{-1}$ with $g\in G$. Then $(xg, g)\in H$ and
 \begin{align}
-(x,y) & = (x, xgh_ig^{-1})\\
-& = (xgg^{-1}, xgh_ig^{-1})\\
-& = (xg, g)(1,h_i).
+(xg, g)(1_G, h_i) & = (xg\,1_G\,g^{-1}, \; xg\,h_i\,g^{-1})\\
+& = (x, \; x(x^{-1}y)) = (x,y).
 \end{align}
+So every $(x,y)\in R_i$ lies in the $H$-orbit of $(1_G, h_i)$.
 So, $R_0, \ldots, R_D$ are the orbits of $H$ on $X\times X$.
 
 | $(v)$ $p^h_{ij} = p^h_{ji}$?
