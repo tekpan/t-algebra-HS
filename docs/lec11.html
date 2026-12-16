@@ -23,7 +23,7 @@
 <meta name="author" content="P. Terwilliger, edited by H. Suzuki" />
 
 
-<meta name="date" content="2026-12-14" />
+<meta name="date" content="2026-12-16" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -193,7 +193,7 @@ Without loss of generality, we may assume that <span class="math inline">\(\delt
 So, <span class="math inline">\(E_0W_i \neq 0\)</span> for some <span class="math inline">\(i\)</span>. Then,
 <span class="math display">\[\delta \in E_0W_i \subseteq W_i.\]</span>
 Observe: <span class="math inline">\(T\delta\)</span> is an irreducible <span class="math inline">\(T\)</span>-module.</p>
-<p>Since <span class="math inline">\(\delta\in W\)</span> and <span class="math inline">\(W\)</span> is a <span class="math inline">\(T\)</span>-module, <span class="math inline">\(T\delta \subseteq W\)</span>. As <span class="math inline">\(W\)</span> is irreducible, <span class="math inline">\(T\delta = W\)</span>.</p>
+<p>Since <span class="math inline">\(\delta\in W_i\)</span> and <span class="math inline">\(W_i\)</span> is a <span class="math inline">\(T\)</span>-module, <span class="math inline">\(T\delta \subseteq W_i\)</span>. As <span class="math inline">\(W_i\)</span> is irreducible, <span class="math inline">\(T\delta = W_i\)</span>.</p>
 <p>Observe: <span class="math inline">\(T\delta = T\hat{x}\)</span>.</p>
 <p>Since <span class="math inline">\(\hat{x} = \delta_x^{-1}E^*_0\delta \in T\delta\)</span>, <span class="math inline">\(T\hat{x} \subseteq T\delta\)</span>. Since <span class="math inline">\(T\delta\)</span> is irreducible, <span class="math inline">\(T\hat{x} = T\delta\)</span>.</p>
 <p><span class="math inline">\((ii)\)</span> <span class="math inline">\((a)\to (b)\)</span>:
@@ -207,6 +207,9 @@ Thus, <span class="math inline">\(d(x) = d(W)\)</span>.</p>
 Since <span class="math inline">\(r(W) = 0\)</span>, <span class="math inline">\(E^*_0W \neq 0\)</span>.
 Hence, <span class="math inline">\(\hat{x}\in W\)</span> and <span class="math inline">\(T\hat{x} \subseteq W\)</span>.</p>
 <p>By the irreducibility, we have <span class="math inline">\(T\hat{x} = W\)</span>.</p>
+</div>
+<div class="definition">
+<p><span id="def:trivial-module" class="definition"><strong>Definition 11.1  </strong></span>The irreducible <span class="math inline">\(T(x)\)</span>-module <span class="math inline">\(T(x)\delta = T(x)\hat{x}\)</span> of Lemma <a href="lec11.html#lem:principal-module">11.1</a> is called the <em>trivial <span class="math inline">\(T(x)\)</span>-module</em>, also called the <em>primary <span class="math inline">\(T(x)\)</span>-module</em>.</p>
 </div>
 <div class="lemma">
 <p><span id="lem:baiparite-principal" class="lemma"><strong>Lemma 11.2  </strong></span>Assume <span class="math inline">\(\Gamma\)</span> is bipartite <span class="math inline">\((X = X^+ \cup X^-)\)</span> (<span class="math inline">\(X^+\)</span> and <span class="math inline">\(X^-\)</span> are nonempty). Then the following are equivalent.</p>
@@ -248,7 +251,7 @@ A\delta&#39; &amp; = A\left(\frac{1}{\sqrt{k^-}}\sum_{y\in X^+}\hat{y} + \frac{1
 Since <span class="math inline">\(\delta&#39; &gt;0\)</span>, <span class="math inline">\(\delta&#39;\in \mathrm{Span}(\delta)\)</span>, and <span class="math inline">\(\theta_0 = \sqrt{k^+k^-}\)</span>.</p>
 </div>
 <div class="definition">
-<p><span id="def:distance-regular" class="definition"><strong>Definition 11.1  </strong></span>For any graph <span class="math inline">\(\Gamma = (X, E)\)</span>, fix a vertex <span class="math inline">\(x\in X\)</span>. Set <span class="math inline">\(d = d(x)\)</span>.</p>
+<p><span id="def:distance-regular" class="definition"><strong>Definition 11.2  </strong></span>For any graph <span class="math inline">\(\Gamma = (X, E)\)</span>, fix a vertex <span class="math inline">\(x\in X\)</span>. Set <span class="math inline">\(d = d(x)\)</span>.</p>
 <p><span class="math inline">\(\Gamma\)</span> is distance-regular with respect to <span class="math inline">\(x\)</span>, if for all <span class="math inline">\(i\)</span> : <span class="math inline">\((0\leq i\leq d)\)</span>, and all <span class="math inline">\(y\in X\)</span> such that <span class="math inline">\(\partial(x,y) = i\)</span>:
 <span class="math display">\[\begin{align}
 c_i(x) &amp; := |\{z\in X \mid \partial(x,z) = i-1, \; \partial(y,z) = 1\}|,\\

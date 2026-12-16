@@ -23,7 +23,7 @@
 <meta name="author" content="P. Terwilliger, edited by H. Suzuki" />
 
 
-<meta name="date" content="2026-12-14" />
+<meta name="date" content="2026-12-16" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -263,19 +263,24 @@ Here, we view each <span class="math inline">\(g\in G\)</span> as a permutation 
 <div class="example">
 <p><span id="exm:centralizer-alg" class="example"><strong>Example 17.3  </strong></span>Let <span class="math inline">\(G\)</span> be any finite group. <span class="math inline">\(G\)</span> acts on <span class="math inline">\(X = G\)</span> by conjugation.
 <span class="math display">\[G\times X \to X, \quad (g,x)\mapsto gxg^{-1}.\]</span>
-Let <span class="math inline">\(C_0, C_1, \ldots, C_D\)</span> denote orbits (i.e., conjugacy classes), and let <span class="math inline">\(C_0 = \{1_G\}\)</span>.
+Let <span class="math inline">\(C_0, C_1, \ldots, C_D\)</span> denote the orbits (i.e., the conjugacy classes), and let <span class="math inline">\(C_0 = \{1_G\}\)</span>. For <span class="math inline">\(0\leq i\leq D\)</span>, define
+<span class="math display">\[R_i = \{(x,y)\in X\times X\mid x^{-1}y\in C_i\}.\]</span>
 Claim that <span class="math inline">\(Y = (X, \{R_i\}_{0\leq i\leq D})\)</span> is a commutative scheme (not symmetric in general).</p>
 <div class="line-block"><span class="math inline">\((i)\)</span> <span class="math inline">\(R_0 = \{xx\mid x\in X\}\)</span> as <span class="math inline">\(C_0 = \{1_G\}\)</span>.</div>
 <div class="line-block"><span class="math inline">\((ii)\)</span> <span class="math inline">\(R_0, \ldots, R_D\)</span> is a partition of <span class="math inline">\(X\times X\)</span> since <span class="math inline">\(C_0, \ldots, C_D\)</span> is a partition of <span class="math inline">\(X = G\)</span>.</div>
 <div class="line-block"><span class="math inline">\((iii)\)</span> <span class="math inline">\(R_i^\top = R_{i&#39;}\)</span>, where <span class="math inline">\(C_{i&#39;} = \{g^{-1}\mid g\in C_i\}\)</span>.</div>
-<div class="line-block"><span class="math inline">\((iv)\)</span> Set <span class="math inline">\(H = G\oplus G\)</span>, the direct sum. Then <span class="math inline">\(H\)</span> acts on <span class="math inline">\(X = G\)</span>:</div>
-<p><span class="math display">\[\text{for all }h = (g,gz), \text{for all }x\in X, \quad h(x) = gx(gz)^{-1} = gxz^{-1}g^{-1}.\]</span>
-<span class="math display">\[R_i = \{(x,y)\mid x^{-1}y\in C_i\}, \; h_i\in C_i, \; x^{-1}y = gh_ig^{-1}.\]</span>
+<div class="line-block"><span class="math inline">\((iv)\)</span> <span class="math inline">\(R_0, \ldots, R_D\)</span> are the orbits of a group acting on <span class="math inline">\(X\times X\)</span>. Set <span class="math inline">\(H = G\times G\)</span>, the direct product. Then <span class="math inline">\(H\)</span> acts on <span class="math inline">\(X = G\)</span> by</div>
+<p><span class="math display">\[(g_1, g_2)x = g_1xg_2^{-1} \quad \text{for all }\; (g_1,g_2)\in H, \; x\in X,\]</span>
+and hence on <span class="math inline">\(X\times X\)</span> by <span class="math inline">\(h(x,y) = (hx, hy)\)</span>.</p>
+<p>Each <span class="math inline">\(R_i\)</span> is <span class="math inline">\(H\)</span>-invariant: for <span class="math inline">\((x,y)\in R_i\)</span> and <span class="math inline">\(h = (g_1,g_2)\in H\)</span>,
+<span class="math display">\[(g_1xg_2^{-1})^{-1}(g_1yg_2^{-1}) = g_2(x^{-1}y)g_2^{-1}\in C_i,\]</span>
+because <span class="math inline">\(C_i\)</span> is a conjugacy class. So <span class="math inline">\(h(x,y)\in R_i\)</span>.</p>
+<p><span class="math inline">\(H\)</span> is transitive on each <span class="math inline">\(R_i\)</span>: fix <span class="math inline">\(h_i\in C_i\)</span>. For <span class="math inline">\((x,y)\in R_i\)</span>, write <span class="math inline">\(x^{-1}y = gh_ig^{-1}\)</span> with <span class="math inline">\(g\in G\)</span>. Then <span class="math inline">\((xg, g)\in H\)</span> and
 <span class="math display">\[\begin{align}
-(x,y) &amp; = (x, xgh_ig^{-1})\\
-&amp; = (xgg^{-1}, xgh_ig^{-1})\\
-&amp; = (xg, g)(1,h_i).
+(xg, g)(1_G, h_i) &amp; = (xg\,1_G\,g^{-1}, \; xg\,h_i\,g^{-1})\\
+&amp; = (x, \; x(x^{-1}y)) = (x,y).
 \end{align}\]</span>
+So every <span class="math inline">\((x,y)\in R_i\)</span> lies in the <span class="math inline">\(H\)</span>-orbit of <span class="math inline">\((1_G, h_i)\)</span>.
 So, <span class="math inline">\(R_0, \ldots, R_D\)</span> are the orbits of <span class="math inline">\(H\)</span> on <span class="math inline">\(X\times X\)</span>.</p>
 <div class="line-block"><span class="math inline">\((v)\)</span> <span class="math inline">\(p^h_{ij} = p^h_{ji}\)</span>?</div>
 <p>Fix <span class="math inline">\(i,j, h\)</span> and <span class="math inline">\(x, y\in X\)</span> with <span class="math inline">\((x,y)\in R_h\)</span>. Set
